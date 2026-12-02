@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import { Dialog, DialogTrigger } from '@/components/ui/dialog'
 import { Button } from '@/components/ui/button'
 import RecommendationViewer from '@/views/home/components/RecommendationViewer.vue'
@@ -16,11 +16,15 @@ const props = defineProps<{
 
 // PDFs open in our own pdf.js viewer; images keep using Fancybox
 const isPdf = computed(() => !!props.file && /\.pdf($|[?#])/i.test(props.file))
+
+// Mount the PDF viewer only while the dialog is open, so pdf.js and the
+// PDF itself are fetched on click rather than when the page loads
+const open = ref(false)
 </script>
 
 <template>
   <!-- File viewer modal starts -->
-  <Dialog v-if="file || recommendation">
+  <Dialog v-if="file || recommendation" v-model:open="open">
     <DialogTrigger>
       <Button
         variant="link"
@@ -38,7 +42,7 @@ const isPdf = computed(() => !!props.file && /\.pdf($|[?#])/i.test(props.file))
     />
 
     <PdfViewer
-      v-else-if="file && isPdf"
+      v-else-if="file && isPdf && open"
       :file="file"
       :title="title"
     />
