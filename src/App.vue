@@ -38,6 +38,7 @@ const instance = getCurrentInstance()
 const appScrollArea = ref()
 const scrollbar = ref()
 const currentSidebar = ref<'right'|'left'>()
+const sheetOpen = ref(false)
 const layout = useLayoutStore()
 const currentLocale = computed((): string => layout.locale)
 
@@ -68,8 +69,14 @@ watch(preloaderComplete, (value: boolean) => {
   }
 })
 
-/** Scroll to top on page change */
+/** Close the mobile slide-out panel after navigating (including to a #section on the same page) */
+watch(() => instance?.proxy?.$route.fullPath, () => {
+  sheetOpen.value = false
+})
+
+/** Scroll to top on page change (unless the link targets a section, e.g. /history#education-5) */
 watch(currentPath, (value: string|undefined) => {
+  if (instance?.proxy?.$route.hash) return
   if (value && scrollbar.value) scrollbar.value.scrollTo(0, 0, 1000)
 })
 
@@ -139,7 +146,7 @@ onUnmounted(() => {
     />
     <!-- Preloader ends -->
 
-    <Sheet>
+    <Sheet v-model:open="sheetOpen">
       <!-- Mobile Topbar starts -->
       <div class="block md:hidden flex justify-between items-center">
         <SheetTrigger

@@ -19,7 +19,7 @@ const degreeShort = latestDegree.title.split(' ')[0]
 const isFeatured = (item: object): boolean => 'showAsLatest' in item && item.showAsLatest === true
 
 interface Highlight {
-  key: string,
+  key: string, // also the card's id on the History page, so the link can scroll to it
   icon: IconDefinition,
   headline: string,
   detail: string,
@@ -60,7 +60,7 @@ const highlights: Array<Highlight> = [
         <span class="english">{{ $t('sidebar.years') }}</span>
       </div>
 
-      <router-link :to="{ name: 'history' }" class="fact" :title="`${latestDegree.title}, ${latestDegree.university}`">
+      <router-link :to="{ name: 'history', hash: `#education-${latestDegree.id}` }" class="fact" :title="`${latestDegree.title}, ${latestDegree.university}`">
         <b class="english-font-only">{{ degreeShort }}</b>
         <span class="english">{{ latestDegree.university }}</span>
       </router-link>
@@ -78,7 +78,7 @@ const highlights: Array<Highlight> = [
       <router-link
         v-for="highlight of highlights"
         :key="highlight.key"
-        :to="{ name: 'history' }"
+        :to="{ name: 'history', hash: `#${highlight.key}` }"
         class="group flex items-start gap-3 p-3 -mx-3 rounded-xl hover:bg-white/[0.03] transition-colors duration-300"
       >
         <span class="w-9 h-9 shrink-0 grid place-items-center rounded-lg bg-yellow/10 text-yellow text-[13px]">

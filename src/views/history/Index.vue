@@ -1,5 +1,8 @@
 <script setup lang="ts">
+import { nextTick, watch } from 'vue'
+import { useRoute } from 'vue-router'
 import { useHead } from '@vueuse/head'
+import scrollToElement from '@/lib/scrollToElement'
 import education from '@/constants/history/education'
 import work from '@/constants/history/work'
 import research from '@/constants/history/research'
@@ -7,6 +10,22 @@ import useLayout from '@/stores/layout'
 import HistoryCard from '@/views/history/components/HistoryCard.vue'
 
 const layout = useLayout()
+const route = useRoute()
+
+/**
+ * Bring the card named in the URL hash (e.g. #education-5) into view.
+ * Waits for the preloader, since the page scroller only exists after it.
+ */
+watch(
+  [() => route.hash, () => layout.preloaderDone],
+  async ([hash, ready]) => {
+    if (!hash || !ready) return
+    await nextTick()
+    // Give the page transition and scroller set-up a moment to finish
+    setTimeout(() => scrollToElement(decodeURIComponent(hash.slice(1))), 150)
+  },
+  { immediate: true },
+)
 
 useHead({
   title: 'Education & Work History | Avishek Dangol',
@@ -38,6 +57,7 @@ useHead({
         <div class="timeline">
           <div
             v-for="paper of research"
+            :id="`research-${paper.id}`"
             :key="paper.id"
             class="timeline-item"
           >
@@ -60,6 +80,7 @@ useHead({
         <div class="timeline">
           <div
             v-for="course of education"
+            :id="`education-${course.id}`"
             :key="course.id"
             class="timeline-item"
           >
@@ -84,6 +105,7 @@ useHead({
         <div class="timeline">
           <div
             v-for="commission of work"
+            :id="`work-${commission.id}`"
             :key="commission.id"
             class="timeline-item"
           >
@@ -101,6 +123,23 @@ useHead({
   </section>
 </template>
 
-<style scoped>
+<style lang="scss" scoped>
 @use '@/sass/history.scss';
+
+/* Brief highlight on the card a sidebar link pointed to */
+.timeline-item.is-targeted :deep(.timeline-content) {
+  animation: target-flash 2.2s ease-out;
+}
+
+@keyframes target-flash {
+  0%, 35% { box-shadow: 0 0 0 2px rgba(255, 193, 7, .7), 0 0 28px rgba(255, 193, 7, .18); }
+  100% { box-shadow: 0 0 0 2px rgba(255, 193, 7, 0), 0 0 28px rgba(255, 193, 7, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .timeline-item.is-targeted :deep(.timeline-content) {
+    animation: none;
+    box-shadow: 0 0 0 2px rgba(255, 193, 7, .7);
+  }
+}
 </style>
