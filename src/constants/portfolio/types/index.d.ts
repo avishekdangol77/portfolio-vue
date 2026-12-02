@@ -21,6 +21,8 @@ export interface Project {
   skills: Array<string>,
   field: string,
   githubRepo?: string,
+  /** Show under "Selected work" on the homepage */
+  showOnHome?: boolean,
 }
 
 export interface ProjectSnapshot {

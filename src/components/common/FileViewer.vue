@@ -20,17 +20,26 @@ const isPdf = computed(() => !!props.file && /\.pdf($|[?#])/i.test(props.file))
 // Mount the PDF viewer only while the dialog is open, so pdf.js and the
 // PDF itself are fetched on click rather than when the page loads
 const open = ref(false)
+
+// Images open in Fancybox, which looks for these attributes on the clicked element
+const triggerAttrs = computed(() => (isPdf.value
+  ? {}
+  : { 'data-fancybox': props.fancyboxTag || '', 'data-src': props.file ?? undefined }))
 </script>
 
 <template>
   <!-- File viewer modal starts -->
   <Dialog v-if="file || recommendation" v-model:open="open">
-    <DialogTrigger>
+    <!-- Custom trigger: bind `attrs` to your own button so images still open in Fancybox -->
+    <DialogTrigger v-if="$slots.trigger" as-child>
+      <slot name="trigger" :attrs="triggerAttrs" />
+    </DialogTrigger>
+
+    <DialogTrigger v-else>
       <Button
         variant="link"
         class="arrow-btn text-yellow text-[12px] transition ease-in duration-300 font-semibold hover:no-underline p-0"
-        :data-fancybox="isPdf ? undefined : (fancyboxTag || '')"
-        :data-src="isPdf ? undefined : file"
+        v-bind="triggerAttrs"
       >
         {{ type === 'recommendation' ? $t('actions.recommendation') : $t('actions.certificate') }}
       </Button>

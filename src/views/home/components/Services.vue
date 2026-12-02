@@ -1,86 +1,75 @@
 <script setup lang="ts">
-import {
-  Card, CardDescription, CardFooter, CardHeader, CardTitle,
-} from '@/components/ui/card'
+import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
+import { faArrowRight, faBrain, faCode } from '@fortawesome/free-solid-svg-icons'
+import { Card } from '@/components/ui/card'
 import services from '@/constants/home/services'
 import projects from '@/constants/portfolio/projects'
 import useLayoutStore from '@/stores/layout'
-import { onMounted } from 'vue'
-import gsap from 'gsap'
 
 const layout = useLayoutStore()
-const sortedProjects = [...projects].sort((a, b) => b.id - a.id)
 
-onMounted(() => {
-  gsap.from('.counter', {
-    textContent: 0,
-    duration: 1.5,
-    ease: 'power2.out',
-    snap: { textContent: 1 },
-    onUpdate() {
-      this.targets().forEach((target: Element) => {
-        // eslint-disable-next-line no-param-reassign
-        target.innerHTML = `${Math.ceil(Number.parseInt(target?.textContent ?? '0', 10))} +`
-      })
-    },
-  })
-})
+const icons: Record<string, typeof faBrain> = { ml: faBrain, web: faCode }
+
+/** One project in a field links straight to it; several link to the portfolio */
+const projectLink = (field: string) => {
+  const matches = projects.filter(project => project.field === field)
+  return matches.length === 1
+    ? { to: { name: 'project', params: { project: matches[0].key } }, count: 1 }
+    : { to: { name: 'portfolio', query: { field } }, count: matches.length }
+}
 </script>
 
 <template>
   <section :data-locale="layout.locale">
-    <div class="flex justify-between">
-      <h4
-        :data-locale="layout.locale"
-        class="heading font-semibold my-5 text-center md:text-left"
-      >
-        {{ $t('home.services.title') }}
-      </h4>
+    <h4
+      :data-locale="layout.locale"
+      class="heading font-semibold my-5 text-center md:text-left"
+    >
+      {{ $t('home.services.title') }}
+    </h4>
 
-      <div class="flex items-center">
-        <span class="counter english-font-only text-yellow text-[22px] font-semibold mr-5 w-[60px] md:w-[46px]">
-          {{ new Date().getFullYear() - 2020 }} +
-        </span>
-        <h6 class="counter-text w-[48px] md:w-auto">{{ $t('counter.years-experience') }}</h6>
-      </div>
-    </div>
-
-    <div class="w-full grid md:grid-cols-2 gap-8">
+    <div class="w-full grid md:grid-cols-2 gap-6">
       <Card
         v-for="service of services"
-        :key="service.title"
-        class="p-2"
+        :key="service.key"
+        class="p-6 flex flex-col ring-1 ring-white/[0.04]"
       >
-        <CardHeader>
-          <CardTitle class="english mb-3">{{ service.title }}</CardTitle>
-          <CardDescription>
-            <p
-              v-for="description, index of service.description"
-              :key="description"
-              :class="index !== service.description.length - 1 ? 'mb-4' : ''"
-              class="english description"
-            >
-              {{ $t(`home.services.${service.key}.description.${description}`) }}
-            </p>
-          </CardDescription>
-        </CardHeader>
-        <CardFooter>
-          <RouterLink
-            :to="{ name: 'project', params: { project: sortedProjects.find(project => project.field === service.value)?.key } }"
-            class="text-yellow font-semibold arrow-btn"
+        <div class="flex items-center gap-3">
+          <span class="w-9 h-9 shrink-0 grid place-items-center rounded-lg bg-yellow/10 text-yellow">
+            <FontAwesomeIcon :icon="icons[service.value]" />
+          </span>
+          <h5 class="english text-[14px] font-semibold text-white">{{ service.title }}</h5>
+        </div>
+
+        <p
+          v-for="description of service.description"
+          :key="description"
+          class="english description mt-4 text-[12.5px] leading-relaxed text-zinc-400"
+        >
+          {{ $t(`home.services.${service.key}.description.${description}`) }}
+        </p>
+
+        <ul class="mt-4 flex flex-wrap gap-1.5">
+          <li
+            v-for="skill of service.skills"
+            :key="skill"
+            class="english px-2 py-0.5 rounded-full text-[10.5px] text-zinc-400 ring-1 ring-inset ring-white/10"
           >
-            {{ $t('actions.view-latest-project') }}
-          </RouterLink>
-        </CardFooter>
+            {{ skill }}
+          </li>
+        </ul>
+
+        <RouterLink
+          v-if="projectLink(service.value).count"
+          :to="projectLink(service.value).to"
+          class="english mt-5 pt-4 border-t border-white/[0.05] text-[12px] font-semibold text-yellow group"
+        >
+          {{ projectLink(service.value).count === 1
+            ? $t('actions.view-case-study')
+            : $t('actions.view-projects', { count: projectLink(service.value).count }) }}
+          <FontAwesomeIcon :icon="faArrowRight" class="ml-1 group-hover:translate-x-0.5 transition-transform" />
+        </RouterLink>
       </Card>
     </div>
   </section>
 </template>
-
-<style lang="scss" scoped>
-[data-locale="np"] {
-  .description:not(.english) {
-    font-size: 18px;
-  }
-}
-</style>

@@ -10,7 +10,11 @@
     "view-on-google-map": "View on Google Map",
     "view-latest-project": "View Latest Project",
     "open-in-new-tab": "Open in new tab",
-    "pdf-error": "Couldn't display this PDF here."
+    "pdf-error": "Couldn't display this PDF here.",
+    "view-case-study": "View case study",
+    "view-projects": "View {count} projects",
+    "read-full-letter": "Read full letter",
+    "view-certificate": "View certificate"
   },
   "profile": {
     "name": "Avishek Dangol",
@@ -23,8 +27,7 @@
     "local-time": "local time",
     "copy-email": "Copy email",
     "copied": "Copied",
-    "years": "Years in tech",
-    "case-studies": "case studies",
+    "years": "years",
     "recent-highlights": "Recent highlights",
     "stack": "Stack",
     "stack-groups": {
@@ -37,7 +40,8 @@
       "native": "Native",
       "fluent": "Fluent",
       "conversational": "Conversational"
-    }
+    },
+    "projects": "projects"
   },
   "labels": {
     "residence": "Residence:",
@@ -64,24 +68,27 @@
   },
   "home": {
     "banner": {
-      "title": "Join me in this Amazing Journey!",
+      "title": "Machine learning engineer building explainable AI, and the web apps that ship it.",
       "i": "I",
-      "develop-models": "develop machine learning models.",
-      "develop-websites": "develop websites.",
-      "design-graphics": "design graphics."
+      "develop-models": "build explainable AI.",
+      "develop-websites": "ship full-stack web apps.",
+      "design-graphics": "design graphics.",
+      "tagline": "MSc Artificial Intelligence",
+      "fine-tune-models": "fine-tune vision models.",
+      "read-paper": "Read the paper"
     },
     "services": {
       "title": "What I do",
       "web-apps": {
         "title": "Web Development",
         "description": {
-          "0": "I build modern web applications that streamline operations, elevate customer engagement, and accelerate growth. By integrating web development with AI and agentic systems, I deliver smart, adaptive solutions that help businesses stay ahead in a fast-moving digital landscape."
+          "0": "Production web apps, from the database and APIs to polished interfaces, with AI features built in where they help."
         }
       },
       "machine-learning": {
         "title": "Machine Learning",
         "description": {
-          "0": "I design intelligent systems that automate tasks, enhance decision-making, and deliver personalised experiences. From predictive analytics and computer vision to natural language processing, I help businesses harness the power of AI to drive innovation and efficiency, and real-world impact."
+          "0": "Computer vision and NLP models that are accurate and explain their decisions, from training and fine-tuning to deployment."
         }
       }
     },
@@ -116,7 +123,8 @@
           "1": "Two of the main strengths that Avishek has is his positive attitude and his superior communication skills, which are critical in development when abstract and sometimes unclear concepts are being converted to code. Avishek always clarifies through inquiry, by which process all members of the team benefit, as does the project as a whole.",
           "2": "Another quality that we value highly in Avishek, is his ability to work on a diverse team, and to not only do his part, but to perform professionally in such a way that other team members are supported. This is a quality of maturity that makes him stand out as a valued operative.",
           "3": "Regarding Avishek’s coding skills, we can say much in praise. Frankly, a modern Fintech system is not a project for a novice. The systems are many and various, from social media support to accounting, tracking, productivity and payment systems… The list of complexity dimensions is pretty long. Avishek is at home with any difficult project we throw at him."
-        }
+        },
+        "quote": "Avishek is at home with any difficult project we throw at him."
       },
       "tu": {
         "name": "Tribhuvan University",
@@ -130,7 +138,8 @@
           "4": "3. Dedicated Admin Panel: A custom-built admin panel was developed to allow the conference organizers to manage all aspects of the event. This included updating conference details, managing participant registrations, and monitoring payment statuses. The admin panel was intuitive and efficient, significantly simplifying the management process.",
           "5": "Throughout the project, Avishek demonstrated excellent technical expertise, problem-solving skills, and a commitment to delivering high-quality results. They were responsive to feedback, met all deadlines, and ensured the website was fully functional and bug-free before launch.",
           "6": "The success of the conference website was instrumental in enhancing the overall experience for participants and organizers alike. I highly recommended Avishek for any web development projects and am confident they will bring the same level of dedication and expertise to future endeavors."
-        }
+        },
+        "quote": "The project was executed with exceptional skill, professionalism, and attention to detail."
       },
       "izzy": {
         "name": "Izzy Turner",
@@ -139,7 +148,8 @@
           "0": "Avishek has created a clear, dynamic and stylish website that showcases my portfolio of artwork. The colour scheme, font and layout is in-keeping with my art and consistent throughout the website.",
           "1": "Navigation around the site is clear and easy for users. It displays and functions well on both phone and computer.",
           "2": "Avishek's communication throughout the commission was excellent and he met the deadline I set."
-        }
+        },
+        "quote": "Avishek has created a clear, dynamic and stylish website that showcases my portfolio of artwork."
       }
     },
     "workshops": {
@@ -173,14 +183,28 @@
         "location": "Free Code Camp, Online",
         "date": "Aug 2020",
         "description": "Acquired a solid foundation in JavaScript by mastering fundamental programming concepts. Progressed from basic data structures and control flow to advanced paradigms such as Object-Oriented Programming (OOP) and Functional Programming. Gained hands-on experience with algorithmic problem-solving, browser local storage, and integrating third-party APIs to build dynamic, interactive web applications."
+      },
+      "types": {
+        "certification": "Certification",
+        "workshop": "Workshop"
       }
     },
     "previous-commissions": {
       "title": "Previous Commissions"
+    },
+    "selected-work": {
+      "title": "Selected work",
+      "view-all": "View all projects"
     }
   },
   "portfolio": {
     "title": "Portfolio",
+    "fields": {
+      "all": "All",
+      "ml": "Machine Learning",
+      "web": "Web"
+    },
+    "filter-label": "Filter projects by field",
     "order": "Got a challenge? I've got solutions.",
     "work-together": "Let's work together!",
     "features": {
@@ -224,7 +248,8 @@
           "1": "The journey from an initial accuracy of barely 70% to surpassing 90% through iterative experimentation with architectures and optimisation strategies was technically demanding yet deeply rewarding. We used weights&biases to keep track of these experiments and produce visualisations. Throughout the project, we adhered to ethical AI principles, prioritising data privacy, fairness, and transparency at every stage of model development and deployment. To support equitable outcomes, we utilised a publicly available dataset featuring diverse skin tones and applied stratified sampling techniques to preserve class distribution across diverse skin tone variations and diagnostic labels. This approach ensured that our model remained both performant and inclusive, aligning technical innovation with responsible AI practice.",
           "2": "We developed two modular Python packages—one dedicated to model inference and the other to explainability. These were seamlessly integrated within a Dockerised environment, enabling streamlined deployment and intuitive user interaction through a unified interface."
         },
-        "status": "Completed"
+        "status": "Completed",
+        "summary": "Skin cancer classifier with Grad-CAM, SHAP and an LLM that explains each prediction in plain English."
       },
       "asian-population-association": {
         "title": "APA 6th Conference",
@@ -238,7 +263,8 @@
           "1": "This website provides all the information about the conference including the themes, schedule, committee members and venue, along with clean and organised content management system.",
           "2": "Our platform offers seamless user registration with user-friendly interface and efficient administration. Users can easily register for the event and pay online to complete their registration. The administrators can update the website contents, verify documents and keep the participants up-to-date about the event via email. Moreover, automated emails are scheduled every three days to remind the participants to upload documents (if required and not provided yet) and complete their payments (if due)."
         },
-        "status": "Completed"
+        "status": "Completed",
+        "summary": "Conference website with themes, schedule, committee and venue, managed through a custom CMS."
       },
       "workzone": {
         "title": "Workzone1",
@@ -251,7 +277,8 @@
           "1": "Workzone1 provides everything you need to manage your workforce including time tracking system with mouse clicks, keystrokes and screenshots, working patterns overview, payroll system - customizable system-generated invoice and payments via the system, accounts - where you can manage your company finances and your employees can manage theirs, your own cloud storage, real time chat microservice and localisation to make you feel at home.",
           "2": ""
         },
-        "status": "Completed"
+        "status": "Completed",
+        "summary": "Workforce platform with time tracking, payroll, invoicing, cloud storage and real-time chat."
       },
       "global-english-campus": {
         "title": "Global English Campus",
@@ -264,7 +291,8 @@
           "1": "GEC is an online AI based learning system to quickly identify what students can and cannot do. It has adaptive and sequential learning strategies to constantly assess and assist students towards a higher level of English Skills, but with fun interactive online lesson and problem formats.",
           "2": ""
         },
-        "status": "Completed"
+        "status": "Completed",
+        "summary": "AI-based English learning platform that adapts lessons to what each student can and can't do yet."
       },
       "datablock-ai": {
         "title": "Datablock AI",
@@ -277,8 +305,28 @@
           "1": "DatablockAI is a web application designed to streamline the process of building and managing AI workflows. It allows users to perform HTTP requests, make generative AI calls with different Large Language Models (LLMs), access and manage their own databases, run workflows conditionally, and share workflows.",
           "2": "The application features an interactive chat interface for testing AI workflows, a response explorer for viewing and managing AI responses, and a detailed view of individual responses. It also includes functionality for updating nodes within workflows, ensuring that users can easily modify their AI processes as needed."
         },
-        "status": "Completed"
+        "status": "Completed",
+        "summary": "Builder for AI workflows: chain LLM calls, HTTP requests and databases, run them conditionally and share them."
       }
+    },
+    "project-page": {
+      "role": "Role",
+      "client": "Client",
+      "organisation": "Organisation",
+      "location": "Location",
+      "status": "Status",
+      "overview": "Overview",
+      "features": "Key features",
+      "tech-stack": "Tech stack",
+      "visit-site": "Visit live site",
+      "view-code": "View code",
+      "open-snapshot": "Open screenshot {index} full screen",
+      "show-snapshot": "Show screenshot {index}",
+      "previous-snapshot": "Previous screenshot",
+      "next-snapshot": "Next screenshot",
+      "previous-project": "Previous project",
+      "next-project": "Next project",
+      "email-me": "Email me"
     }
   },
   "history": {

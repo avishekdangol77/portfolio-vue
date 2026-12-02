@@ -8,7 +8,6 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
-import { Star } from 'lucide-vue-next'
 import useLayoutStore from '@/stores/layout'
 import { ref, watch } from 'vue'
 import type { RecommendationViewerProps } from './types/recommendationViewer.vue'
@@ -22,7 +21,6 @@ const recommendationScrollArea = ref()
 watch(() => recommendationScrollArea.value, () => {
   if (recommendationScrollArea.value && recommendationScrollArea.value instanceof HTMLElement) {
     // Initialize scrollbar only once when the element is available
-    console.log('initialising')
     Scrollbar.use(OverscrollPlugin)
     Scrollbar.init(recommendationScrollArea.value, {
       renderByPixels: true,
@@ -42,6 +40,8 @@ watch(() => recommendationScrollArea.value, () => {
       <div class="flex items-center text-left">
         <Avatar class="w-[60px] h-[60px] mr-4">
           <AvatarImage
+            draggable="false"
+            class="protected-image"
             :src="recommendation.photo ?? ''"
             :alt="$t(`home.recommendations.${recommendation.key}.name`)"
           />
@@ -59,16 +59,6 @@ watch(() => recommendationScrollArea.value, () => {
             </div>
             {{ $t(`home.recommendations.${recommendation.key}.address`) }}
           </DialogDescription>
-          <div class="flex">
-            <Star
-              v-for="i in 5"
-              :key="i"
-              :size="10"
-              fill="#ffc107"
-              stroke="#ffc107"
-              class="mr-1 mt-2"
-            />
-          </div>
         </div>
       </div>
     </DialogHeader>

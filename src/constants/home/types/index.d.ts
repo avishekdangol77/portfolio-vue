@@ -7,12 +7,14 @@ import type { IconDefinition } from '@fortawesome/fontawesome-svg-core'
  * @property {string} title - The title of the service
  * @property {Array<number>} description - Array of identifiers that reference descriptions
  * @property {string} value - The value associated with the service
+ * @property {Array<string>} skills - Key tools shown as chips
  */
 export interface ServiceInterface {
   key: string,
   title: string,
   description: Array<number>,
   value: string,
+  skills: Array<string>,
 }
 
 /**
@@ -99,10 +101,12 @@ export interface Commission {
  * @property {string} key - Key identifier for localisation or reference
  * @property {string} organiserLogo - Path or URL to the workshop or organiser's logo
  * @property {string} [certificate] - Optional path or URL to the completion certificate
+ * @property {'certification' | 'workshop'} type - Shown as a tag
  */
 export interface Workshop {
   id: number,
   key: string,
   organiserLogo: string,
   certificate?: string,
+  type: 'certification' | 'workshop',
 }

@@ -20,5 +20,7 @@ export interface Social {
 export interface Locale {
   label: string,
   lang: string,
-  locale: string
+  locale: string,
+  /** Hidden from the language switcher (translations kept for later) */
+  hidden?: boolean,
 }

@@ -1,10 +1,15 @@
 import { defineStore } from 'pinia'
+import { availableLocales } from '@/constants/profile/languages'
 import type { LayoutStore } from './types'
+
+/** Saved choice, unless that language has since been hidden (e.g. Nepali) */
+const isAvailable = (locale: string | null): locale is string => availableLocales.some(language => language.locale === locale)
+const savedLocale = localStorage.getItem('locale')
 
 export default defineStore('layout', {
   state: (): LayoutStore => ({
     showingSidebar: false,
-    locale: localStorage.locale ?? 'en-GB',
+    locale: isAvailable(savedLocale) ? savedLocale : 'en-GB',
     currentBreakpoint: 'md',
     preloaderDone: false,
   }),

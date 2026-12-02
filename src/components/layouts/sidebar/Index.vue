@@ -7,7 +7,7 @@ import { Avatar } from '@/components/ui/avatar'
 import SidebarButton from '@/components/common/SidebarButton.vue'
 
 import navigations from '@/navigations/index'
-import languages from '@/constants/profile/languages'
+import { availableLocales as languages } from '@/constants/profile/languages'
 import { onGroupEnterSlideLeftAnimation, onGroupLeaveSlideRightAnimation } from '@/lib/animations'
 import useLayoutStore from '@/stores/layout'
 import { SheetClose } from '@/components/ui/sheet'
@@ -75,7 +75,7 @@ const changeLocale = (language: string): void => {
               class="block p-2 nav-list mx-4 text-[11px] upp font-medium cursor-pointer hover:active-nav"
               :class="{'active-nav': isActiveRoute(navigation.name) }"
               :to="{ name: navigation.name }"
-              @click="layout.toggleSidebar()"
+              @click="layout.toggleSidebar(false)"
             >
               <SheetClose class="english-font-only uppercase tracking-widest">{{ navigation.label }}</SheetClose>
             </router-link>

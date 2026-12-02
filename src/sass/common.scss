@@ -84,3 +84,15 @@
 .banner-overlay {
   background-image: linear-gradient(90deg, rgba(45, 45, 58, 0.9) 15%, rgba(45, 45, 58, 0.7) 50%, rgba(43, 43, 53, 0.7) 100%);
 }
+
+/**
+ * People's photos (e.g. recommenders): ignore the pointer, so there is no right-click
+ * "Save image", no drag-to-desktop and no long-press menu on phones.
+ * Only deters casual saving; the file is still reachable through dev tools.
+ */
+.protected-image {
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+}

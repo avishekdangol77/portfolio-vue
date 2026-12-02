@@ -35,7 +35,7 @@ const recommendations: Array<Recommendation> = [
     hasPosition: false,
   },
   {
-    id: 2,
+    id: 3,
     key: 'izzy',
     description: [
       t('home.recommendations.izzy.description.0'),

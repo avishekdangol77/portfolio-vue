@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { RouterView } from 'vue-router'
+import { RouterView, useRoute } from 'vue-router'
 import Scrollbar from 'smooth-scrollbar'
 import OverscrollPlugin from 'smooth-scrollbar/plugins/overscroll'
 import DisableScroll from '@/utils/disableScrollPlugin'
+import enableSwipeNavigation from '@/utils/swipeNavigation'
 import {
   ref, watch, computed, nextTick, onBeforeUnmount, getCurrentInstance, onBeforeMount,
   type Ref,
@@ -28,6 +29,8 @@ import Toaster from '@/components/ui/toast/Toaster.vue'
 
 import { faEllipsisV } from '@fortawesome/free-solid-svg-icons'
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
+import profilePhoto from '@/assets/images/local/profile.png'
+import navigations from '@/navigations'
 
 import localeInit from './utils/locale'
 
@@ -44,6 +47,11 @@ const currentLocale = computed((): string => layout.locale)
 
 const getYear = computed((): number => (new Date().getFullYear()))
 const currentPath = computed((): string|undefined => (instance?.proxy?.$route.path))
+
+/** Page name for the mobile top bar (same matching as the sidebar's page label) */
+const route = useRoute()
+const currentPageLabel = computed((): string|undefined => navigations
+  .find(nav => route.name === nav.name || route.path.indexOf(nav.name) !== -1)?.label)
 
 /** Preloader */
 const showLoader: Ref<boolean> = ref(true)
@@ -67,6 +75,11 @@ watch(preloaderComplete, (value: boolean) => {
       scrollbar.value.track.xAxis.element.remove()
     })
   }
+})
+
+/** However the mobile panel closes (tap outside, Escape, a link), reset the menu button from ✕ to ☰ */
+watch(sheetOpen, (open: boolean) => {
+  if (!open && layout.showingSidebar) layout.toggleSidebar(false)
 })
 
 /** Close the mobile slide-out panel after navigating (including to a #section on the same page) */
@@ -124,7 +137,11 @@ onBeforeMount((): void => {
   localeInit(locale)
 })
 
+// Two-finger trackpad swipe = browser back / forward
+const disableSwipeNavigation = enableSwipeNavigation()
+
 onBeforeUnmount((): void => {
+  disableSwipeNavigation()
   if (scrollbar.value) {
     scrollbar.value.destroy()
   }
@@ -148,13 +165,36 @@ onUnmounted(() => {
 
     <Sheet v-model:open="sheetOpen">
       <!-- Mobile Topbar starts -->
-      <div class="block md:hidden flex justify-between items-center">
+      <div class="flex md:hidden justify-between items-center dark-background">
         <SheetTrigger
-          class="w-full h-[64px] dark-background flex content-between"
+          class="shrink-0 h-[64px] flex items-center"
+          aria-label="Open profile"
           @click="currentSidebar = 'left'"
         >
           <FontAwesomeIcon :icon="faEllipsisV" class="text-[16px] p-[30px]" />
         </SheetTrigger>
+
+        <!-- Who and where: name links home, with the current page underneath -->
+        <RouterLink
+          :to="{ name: 'home' }"
+          class="english min-w-0 flex items-center gap-2.5 px-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow rounded-md"
+        >
+          <img
+            :src="profilePhoto"
+            alt=""
+            draggable="false"
+            class="protected-image shrink-0 w-8 h-8 rounded-full object-cover ring-2 ring-yellow/70"
+          >
+          <span class="min-w-0 text-left leading-tight">
+            <span class="block text-[13px] font-semibold text-white truncate">{{ $t('profile.name') }}</span>
+            <Transition name="fade" mode="out-in">
+              <span
+                :key="currentPageLabel"
+                class="block mt-0.5 text-[9.5px] font-semibold uppercase tracking-[0.16em] text-yellow/80"
+              >{{ currentPageLabel }}</span>
+            </Transition>
+          </span>
+        </RouterLink>
 
         <SheetTrigger @click="showSider">
           <SidebarButton />
@@ -213,7 +253,7 @@ onUnmounted(() => {
           <div v-if="layout.isMobile">
             <SheetContent
               v-if="currentSidebar === 'right'"
-              class="p-0 dark-background w-[200px]"
+              class="p-0 w-[200px] bg-[#20202A] border-l-0"
               @closed="layout.toggleSidebar(false)"
             >
               <Sidebar

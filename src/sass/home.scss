@@ -26,13 +26,16 @@
 
 .sidebar-btn {
   height: 38px;
+  padding: 0 10px;
   border-radius: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 7px;
+  /* Same size as the location line, with lighter weight and tracking so the label doesn't fill the button */
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 500;
+  letter-spacing: .2px;
   white-space: nowrap;
   transition: all .3s ease-in;
 

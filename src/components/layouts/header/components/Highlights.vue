@@ -67,7 +67,7 @@ const highlights: Array<Highlight> = [
 
       <router-link :to="{ name: 'portfolio' }" class="fact">
         <b class="english-font-only">{{ projects.length }}</b>
-        <span class="english">{{ $t('sidebar.case-studies') }}</span>
+        <span class="english">{{ $t('sidebar.projects') }}</span>
       </router-link>
     </div>
 
@@ -112,7 +112,8 @@ const highlights: Array<Highlight> = [
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 12px 4px 11px;
+  /* Roomier segments: more height, so number and label don't crowd each other */
+  padding: 15px 6px 14px;
   transition: background-color .3s ease;
 }
 
@@ -142,10 +143,11 @@ a.fact:hover {
 }
 
 .fact span {
-  font-size: 10.5px !important;
+  font-size: 11px !important;
+  letter-spacing: 0;
   line-height: 1.3;
   color: #8c8c8e;
-  margin-top: 3px;
+  margin-top: 5px;
   white-space: nowrap;
 }
 </style>

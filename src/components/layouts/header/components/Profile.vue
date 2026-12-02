@@ -8,6 +8,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import profilePhoto from '@/assets/images/local/profile.png'
 import CV from '@/assets/files/CV - Avishek Dangol.pdf'
 import useLayoutStore from '@/stores/layout'
+import useCopyEmail from '@/composables/useCopyEmail'
 
 const layout = useLayoutStore()
 
@@ -27,29 +28,16 @@ const updateTime = () => {
   londonZone.value = londonHour === now.getUTCHours() ? 'GMT' : 'BST'
 }
 let clockTimer: ReturnType<typeof setInterval> | undefined
-let copiedTimer: ReturnType<typeof setTimeout> | undefined
 onMounted(() => {
   updateTime()
   clockTimer = setInterval(updateTime, 30_000)
 })
 onBeforeUnmount(() => {
   clearInterval(clockTimer)
-  clearTimeout(copiedTimer)
 })
 
 /** Copy email: the button itself confirms with "Copied ✓" for a moment */
-const email: string = import.meta.env.VITE_APP_EMAIL_ADDRESS
-const copied = ref(false)
-const copyEmail = async () => {
-  try {
-    await navigator.clipboard.writeText(email)
-    copied.value = true
-    clearTimeout(copiedTimer)
-    copiedTimer = setTimeout(() => { copied.value = false }, 2000)
-  } catch {
-    window.location.href = `mailto:${email}`
-  }
-}
+const { email, copied, copyEmail } = useCopyEmail()
 </script>
 
 <template>
@@ -97,7 +85,7 @@ const copyEmail = async () => {
     </div>
 
     <!-- Actions -->
-    <div class="relative grid grid-cols-2 gap-2 mt-3">
+    <div class="relative grid grid-cols-2 gap-3 mt-3">
       <a
         class="sidebar-btn bg-yellow text-[#191923] hover:brightness-110 hover:-translate-y-px"
         :href="CV"

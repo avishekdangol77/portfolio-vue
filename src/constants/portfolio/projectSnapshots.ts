@@ -34,7 +34,6 @@ import gecStudentReport from '@/assets/images/projects/gec/student-report.png'
 import dbai from '@/assets/images/projects/dbai/thumbnail.png'
 import dbaiHomepage from '@/assets/images/projects/dbai/homepage.png'
 import dbaiInteractiveWorkflowTest from '@/assets/images/projects/dbai/interactive-workflow-test.png'
-import dbaiResponseExplorerDetail from '@/assets/images/projects/dbai/response-explorer-detail.png'
 import dbaiResponseExplorer from '@/assets/images/projects/dbai/response-explorer.png'
 import dbaiUpdateNode from '@/assets/images/projects/dbai/update-node.png'
 
@@ -237,10 +236,6 @@ const datablockAi: ProjectSnapshot = {
     {
       src: dbaiResponseExplorer,
       caption: 'Response Explorer - view AI responses',
-    },
-    {
-      src: dbaiResponseExplorerDetail,
-      caption: 'Response Explorer Detail - view and manage AI responses',
     },
   ],
 }

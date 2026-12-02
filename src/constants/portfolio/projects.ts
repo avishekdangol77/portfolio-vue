@@ -2,10 +2,15 @@ import type { Snapshot } from '@/views/portfolio/components/types'
 import projectSnapshots from './projectSnapshots'
 import type { Project } from './types'
 
-export const leftProjects: Array<Project> = [
+/**
+ * Projects are listed newest first (by id) on the portfolio page.
+ * Set `showOnHome: true` to also feature a project under "Selected work" on the homepage.
+ */
+const projects: Array<Project> = [
   {
     id: 6,
     key: 'skin-cancer-detection',
+    showOnHome: true,
     thumbnail: projectSnapshots['skin-cancer-detection'].thumbnail,
     snapshots: <Snapshot[]>projectSnapshots['skin-cancer-detection'].snapshots,
     skills: ['PyTorch', 'OpenAI API', 'Weights&Biases', 'Fast API', 'React', 'Docker', 'Python Packaging'],
@@ -54,6 +59,7 @@ export const leftProjects: Array<Project> = [
   {
     id: 3,
     key: 'global-english-campus',
+    showOnHome: true,
     thumbnail: projectSnapshots['global-english-campus'].thumbnail,
     snapshots: <Snapshot[]>projectSnapshots['global-english-campus'].snapshots,
     skills: ['Laravel', 'Vue JS', 'Vuex', 'REST API', 'Bootstrap Vue', 'OpenAI API'],
@@ -76,12 +82,11 @@ export const leftProjects: Array<Project> = [
     isClient: true,
     field: 'web'
   },
-]
 
-export const rightProjects: Array<Project> = [
   {
     id: 4,
     key: 'datablock-ai',
+    showOnHome: true,
     thumbnail: projectSnapshots['datablock-ai'].thumbnail,
     snapshots: <Snapshot[]>projectSnapshots['datablock-ai'].snapshots,
     skills: ['Django', 'Vue JS', 'PostgreSQL', 'Neo4J', 'REST Framework'],
@@ -137,4 +142,4 @@ export const rightProjects: Array<Project> = [
   },
 ]
 
-export default leftProjects.concat(rightProjects)
+export default projects
