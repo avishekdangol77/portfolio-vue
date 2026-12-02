@@ -1,0 +1,1 @@
+import{d as n,c as o,n as t,a as r,V as l,G as c,g as p}from"./index-bTi_JosJ.js";const d=n({__name:"CardTitle",props:{class:{type:[Boolean,null,String,Object,Array]}},setup(e){const s=e;return(a,i)=>(p(),o("h3",{class:t(r(l)("text-[14px] font-semibold leading-none",s.class))},[c(a.$slots,"default")],2))}});export{d as _};
