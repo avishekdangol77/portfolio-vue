@@ -1,0 +1,1 @@
+import{d as s,c as a,n as o,a as t,V as r,g as c}from"./index-CN9zxZ1A.js";const u=s({__name:"Skeleton",props:{class:{type:[Boolean,null,String,Object,Array]}},setup(e){const n=e;return(l,p)=>(c(),a("div",{class:o(t(r)("animate-pulse rounded-md bg-muted",n.class))},null,2))}});export{u as _};
