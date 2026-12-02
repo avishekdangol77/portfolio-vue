@@ -34,6 +34,7 @@
     "eslint": "^7.32.0",
     "gsap": "^3.12.5",
     "lucide-vue-next": "^0.364.0",
+    "pdfjs-dist": "^4.10.38",
     "pinia": "^2.1.7",
     "posthog-js": "^1.258.5",
     "progressbar.js": "^1.1.1",
