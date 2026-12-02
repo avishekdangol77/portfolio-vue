@@ -5,7 +5,7 @@ export interface Blog {
   content: Array<string>,
   date: string,
   images: Array<BlogImage>,
-  references: Array<string>,
+  references: Array<BlogReference>,
 }
 
 interface BlogImage {
@@ -13,4 +13,11 @@ interface BlogImage {
   src: string,
   alt: string,
   caption?: string,
+}
+
+interface BlogReference {
+  author: string,
+  title: string,
+  details?: string,
+  link: string,
 }

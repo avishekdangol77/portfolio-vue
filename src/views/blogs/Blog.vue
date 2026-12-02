@@ -1,55 +1,50 @@
 <script setup lang="ts">
 import { useRoute } from 'vue-router'
-import { computed, watchEffect } from 'vue'
+import { computed } from 'vue'
 import { useHead } from '@vueuse/head'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { Card, CardContent } from '@/components/ui/card'
 import Breadcrumb from '@/components/common/Breadcrumb.vue'
 import blogs from '@/constants/blog/blogs'
+import type { Blog } from '@/constants/blog/types'
 
 const route = useRoute()
-const currentBlog = computed<Blog>(() => blogs.find(blog => blog.id === Number.parseInt(String(route.params.blog), 10)))
+const currentBlog = computed<Blog | undefined>(() => blogs.find(
+  blog => blog.id === Number.parseInt(String(route.params.blog), 10),
+))
 
-const getImage = (index: number): boolean => {
-  if (!currentBlog.value?.images) return false
+const getImage = (index: number) => currentBlog.value?.images?.find(image => image.afterIndex === index)
 
-  return currentBlog.value.images.find(image => image.afterIndex === index)
-}
+// Update meta tags for social sharing (reactive, so it follows route changes)
+useHead(computed(() => {
+  const blog = currentBlog.value
+  if (!blog) return {}
 
-// Update meta tags for social sharing
-watchEffect(() => {
-  if (currentBlog.value) {
-    const description = currentBlog.value.content?.[0]?.substring(0, 160) || 'Read this blog post by Avishek Dangol'
-    const url = window.location.href
-    const image = currentBlog.value.images?.[0]?.src
-    
-    const metaTags: any[] = [
+  const description = blog.content?.[0]?.substring(0, 160) || 'Read this blog post by Avishek Dangol'
+  const url = window.location.origin + route.fullPath
+  const image = blog.images?.[0]?.src
+  const imageUrl = image ? new URL(image, window.location.origin).href : undefined
+
+  return {
+    title: `${blog.title} | Avishek Dangol`,
+    meta: [
       { name: 'description', content: description },
       // Open Graph tags
-      { property: 'og:title', content: currentBlog.value.title },
+      { property: 'og:title', content: blog.title },
       { property: 'og:description', content: description },
       { property: 'og:type', content: 'article' },
       { property: 'og:url', content: url },
       { property: 'og:site_name', content: 'Avishek Dangol' },
       // Twitter Card tags
       { name: 'twitter:card', content: 'summary_large_image' },
-      { name: 'twitter:title', content: currentBlog.value.title },
+      { name: 'twitter:title', content: blog.title },
       { name: 'twitter:description', content: description },
-    ]
-    
-    // Add image tags if available
-    if (image) {
-      metaTags.push(
-        { property: 'og:image', content: new URL(image, window.location.origin).href },
-        { name: 'twitter:image', content: new URL(image, window.location.origin).href }
-      )
-    }
-    
-    useHead({
-      title: `${currentBlog.value.title} | Avishek Dangol`,
-      meta: metaTags,
-    })
+      ...(imageUrl ? [
+        { property: 'og:image', content: imageUrl },
+        { name: 'twitter:image', content: imageUrl },
+      ] : []),
+    ],
   }
-})
+}))
 </script>
 
 <template>
@@ -91,14 +86,14 @@ watchEffect(() => {
               {{ content }}
             </p>
 
-            <div v-if="currentBlog.images && getImage(index)" class="my-6">
+            <div v-if="getImage(index)" class="my-6">
               <img
-                :src="getImage(index).src"
-                :alt="getImage(index).alt"
+                :src="getImage(index)?.src"
+                :alt="getImage(index)?.alt"
                 class="mb-1 rounded-md"
               />
-              <span v-if="currentBlog.images && getImage(index)" class="text-gray-400">
-                {{ getImage(index).caption }}
+              <span v-if="getImage(index)?.caption" class="text-gray-400">
+                {{ getImage(index)?.caption }}
               </span>
             </div>
           </div>
@@ -111,7 +106,7 @@ watchEffect(() => {
         <h4 class="heading english-font-only font-semibold text-center md:text-left">
           References
         </h4>
-        <p v-for="reference in currentBlog.references" :key="reference" class="py-2 english text-zinc-400">
+        <p v-for="reference in currentBlog.references" :key="reference.link" class="py-2 english text-zinc-400">
           <span>{{ reference.author }} </span>
           <a
             :href="reference.link"

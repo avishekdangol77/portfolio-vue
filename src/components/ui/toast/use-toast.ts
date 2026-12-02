@@ -1,4 +1,4 @@
-import { computed, ref } from 'vue'
+import { computed, ref, type Ref } from 'vue'
 import type { Component, VNode } from 'vue'
 import type { ToastProps } from '.'
 
@@ -72,9 +72,10 @@ function addToRemoveQueue(toastId: string) {
   toastTimeouts.set(toastId, timeout)
 }
 
-const state = ref<State>({
+// Explicit Ref<State> avoids TS2589 (excessively deep type) from ref()'s unwrapping of VNode/Component
+const state = ref({
   toasts: [],
-})
+}) as Ref<State>
 
 function dispatch(action: Action) {
   switch (action.type) {

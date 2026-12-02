@@ -24,7 +24,7 @@ defineOptions({
 
 const props = defineProps<SheetContentProps>()
 
-const emits = defineEmits<DialogContentEmits>()
+const emits = defineEmits<DialogContentEmits & { closed: [] }>()
 
 const delegatedProps = computed(() => {
   const { class: _, side, ...delegated } = props
