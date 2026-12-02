@@ -4,6 +4,7 @@ import BBS from '@/assets/certifications/BBS.jpg'
 import PGDiploma from '@/assets/certifications/PGDiploma.jpg'
 import MSc from '@/assets/certifications/MSc.png'
 
+// Set `showAsLatest: true` on an entry to feature it under "Recent highlights" in the sidebar
 export default [
   {
     id: 5,

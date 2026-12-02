@@ -1,16 +1,13 @@
 import type { IconDefinition } from '@fortawesome/fontawesome-svg-core'
 
 export interface Language {
-  label: string,
-  id: string,
-  value: number,
+  label: string, // i18n key under `languages`
+  level: 'native' | 'fluent' | 'conversational', // i18n key under `sidebar.levels`
 }
 
-export interface Skill {
-  label: string,
-  id: string,
-  value: number,
-  children: Array<string>,
+export interface StackGroup {
+  key: string, // i18n key under `sidebar.stack-groups`
+  items: Array<string>, // tool / technique names, shown as-is in every locale
 }
 
 export interface Social {

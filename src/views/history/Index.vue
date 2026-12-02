@@ -2,6 +2,7 @@
 import { useHead } from '@vueuse/head'
 import education from '@/constants/history/education'
 import work from '@/constants/history/work'
+import research from '@/constants/history/research'
 import useLayout from '@/stores/layout'
 import HistoryCard from '@/views/history/components/HistoryCard.vue'
 
@@ -24,8 +25,31 @@ useHead({
 <template>
   <section class="english pl-4 md:pl-7 w-[98%]">
     <div class="grid md:grid-cols-2 gap-2 pt-2">
-      <!-- Education starts -->
+      <!-- Left column: research & publications, then education -->
       <div>
+        <!-- Research & publications starts -->
+        <h4
+          :data-locale="layout.locale"
+          class="heading english-font-only text-[17px] text-white font-semibold my-5 text-center md:text-left"
+        >
+          {{ $t('history.research.title') }}
+        </h4>
+
+        <div class="timeline">
+          <div
+            v-for="paper of research"
+            :key="paper.id"
+            class="timeline-item"
+          >
+            <div class="timeline-mark-light"></div>
+            <div class="timeline-mark"></div>
+
+            <HistoryCard :item="paper" />
+          </div>
+        </div>
+        <!-- Research & publications ends -->
+
+        <!-- Education starts -->
         <h4
           :data-locale="layout.locale"
           class="heading text-[17px] text-white font-semibold my-5 text-center md:text-left"
@@ -45,8 +69,8 @@ useHead({
             <HistoryCard :item="course" />
           </div>
         </div>
+        <!-- Education ends -->
       </div>
-      <!-- Education ends -->
 
       <!-- Work history starts -->
       <div>

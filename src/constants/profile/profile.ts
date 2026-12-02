@@ -1,123 +1,73 @@
-import { t } from '@/i18n/index'
-import { faInstagram, faLinkedin } from '@fortawesome/free-brands-svg-icons'
-import type { Language, Skill, Social } from './types'
+import {
+  faGithub, faGoogleScholar, faInstagram, faLinkedin, faOrcid,
+} from '@fortawesome/free-brands-svg-icons'
+import type { Language, StackGroup, Social } from './types'
 
 const LANGUAGES: Array<Language> = [
-  {
-    label: 'nepali',
-    id: 'nepaliContainer',
-    value: 100,
-  },
-
-  {
-    label: 'english',
-    id: 'englishContainer',
-    value: 90,
-  },
-
-  {
-    label: 'hindi',
-    id: 'hindiContainer',
-    value: 70,
-  },
+  { label: 'nepali', level: 'native' },
+  { label: 'english', level: 'fluent' },
 ]
 
-const SKILLS: Array<Skill> = [
+const STACK: Array<StackGroup> = [
   {
-    label: t('skills.ml.title'),
-    id: 'mlContainer',
-    value: 100,
-    children: [
-      t('skills.ml.data-exploration'),
-      t('skills.ml.computer-vision'),
-      t('skills.ml.natural-language-processing'),
-      t('skills.ml.vector-databases'),
-      t('skills.ml.semantic-search'),
-      t('skills.ml.explainable-ai')
+    key: 'ml',
+    items: [
+      'PyTorch', 'TensorFlow', 'Scikit-Learn', 'Computer Vision', 'NLP',
+      'Explainable AI', 'Vector Databases', 'Semantic Search',
     ],
   },
   {
-    label: t('skills.stats.title'),
-    id: 'statsContainer',
-    value: 100,
-    children: [
-      t('skills.stats.r-script'),
-      t('skills.stats.bootstrapping'),
-      t('skills.stats.time-series-analysis'),
-      t('skills.stats.geospatial-analysis')
+    key: 'data',
+    items: [
+      'R', 'Time Series', 'Bootstrapping', 'Geospatial Analysis', 'Apache Airflow',
+      'PostgreSQL', 'MySQL', 'MongoDB', 'Neo4j',
     ],
   },
   {
-    label: t('skills.laravel.title'),
-    id: 'laravelContainer',
-    value: 100,
-    children: [
-      t('skills.laravel.multi-tenancy'),
-      t('skills.laravel.websockets'),
-      t('skills.laravel.rest-api'),
-      t('skills.laravel.testing'),
-    ],
-  },
-  {
-    label: t('skills.vue.title'),
-    id: 'vueController',
-    value: 100,
-    children: [
-      t('skills.vue.vue-cli'),
-      t('skills.vue.vuex'),
-      t('skills.vue.pinia'),
-    ],
-  },
-  {
-    label: t('skills.react.title'),
-    id: 'reactController',
-    value: 100,
-    children: [
-      t('skills.react.context-api'),
-      t('skills.react.hoc'),
-      t('skills.react.state-management'),
-    ],
-  },
-  {
-    label: t('skills.node.title'),
-    id: 'nodeController',
-    value: 100,
-    children: [
-      t('skills.node.express'),
-      t('skills.node.rest-api'),
-      t('skills.node.middlewares'),
-      t('skills.node.websockets'),
+    key: 'web',
+    items: [
+      'Laravel', 'Vue', 'React', 'Node / Express', 'REST APIs', 'WebSockets',
+      'Tailwind CSS', 'shadcn', 'Git',
     ],
   },
 ]
 
-const KNOWLEDGE: Array<string> = [
-  t('knowledge.ml'),
-  t('knowledge.shadcn-ant'),
-  t('knowledge.sql'),
-  t('knowledge.no-sql'),
-  t('knowledge.git'),
-  t('knowledge.css'),
-]
-
+// Order matters: shown left to right in the sidebar footer
 const SOCIALS: Array<Social> = [
-  {
-    id: '@avishekdangol',
-    name: 'Instagram',
-    icon: faInstagram,
-    url: 'https://www.instagram.com/avishekdangol',
-  },
   {
     id: 'dangolavishek',
     name: 'LinkedIn',
     icon: faLinkedin,
     url: 'https://www.linkedin.com/in/dangolavishek',
   },
+  {
+    id: 'avishekdangol',
+    name: 'GitHub',
+    icon: faGithub,
+    url: 'https://github.com/avishekdangol',
+  },
+  {
+    id: 'Avishek Dangol',
+    name: 'Google Scholar',
+    icon: faGoogleScholar,
+    url: 'https://scholar.google.com/citations?user=nX2Fm5EAAAAJ&hl=en',
+  },
+  {
+    id: '0009-0002-4774-8027',
+    name: 'ORCID',
+    icon: faOrcid,
+    url: 'https://orcid.org/0009-0002-4774-8027',
+  },
+  {
+    id: '@avishekdangol',
+    name: 'Instagram',
+    icon: faInstagram,
+    url: 'https://www.instagram.com/avishekdangol',
+  },
 ]
 
 export default {
   LANGUAGES,
-  SKILLS,
-  KNOWLEDGE,
+  STACK,
   SOCIALS,
 }

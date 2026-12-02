@@ -23,6 +23,10 @@ module.exports = {
     },
     extend: {
       colors: {
+        // Brand accent (same as --yellow); merges with Tailwind's yellow-50…950 scale
+        yellow: {
+          DEFAULT: "#FFC107",
+        },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",

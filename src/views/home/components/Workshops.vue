@@ -99,6 +99,7 @@ onMounted(() => {
                   :file="workshop.certificate"
                   type="certificate"
                   fancyboxTag="workshop"
+                  :title="$t(`home.workshops.${workshop.key}.title`)"
                 />
 
                 <img :src="workshop.organiserLogo" alt="Organiser Logo" class="h-8 float-right opacity-50" />

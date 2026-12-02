@@ -1,23 +1,20 @@
-<script setup>
+<script setup lang="ts">
 import Scrollbar from 'smooth-scrollbar'
 import OverscrollPlugin from 'smooth-scrollbar/plugins/overscroll'
-import { onMounted, ref } from 'vue'
-import { faDownload } from '@fortawesome/free-solid-svg-icons/faDownload'
-import CV from "@/assets/files/CV - Avishek Dangol.pdf"
+import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
 import profileConstants from '@/constants/profile/profile'
-import useLayoutStore from '@/stores/layout'
 import Profile from './components/Profile.vue'
-import Address from './components/Address.vue'
-import Languages from './components/Languages.vue'
+import Highlights from './components/Highlights.vue'
 import Skills from './components/Skills.vue'
-
-const layout = useLayoutStore()
+import Languages from './components/Languages.vue'
 
 const scrollArea = ref()
+let scrollbar: Scrollbar | undefined
+
 onMounted(() => {
   Scrollbar.use(OverscrollPlugin)
-  Scrollbar.init(scrollArea.value, {
+  scrollbar = Scrollbar.init(scrollArea.value, {
     renderByPixels: true,
     continuousScrolling: true,
     plugins: {
@@ -25,60 +22,45 @@ onMounted(() => {
     },
   })
 })
+
+onBeforeUnmount(() => scrollbar?.destroy())
 </script>
 
 <template>
-  <section class="relative w-full sidebar-background pb-0">
-    <Profile />
+  <!-- Profile on top, scrollable details in the middle, links pinned to the bottom -->
+  <section class="relative w-full h-full flex flex-col sidebar-background">
+    <Profile class="shrink-0" />
 
     <div
       ref="scrollArea"
-      class="sidebar-background overflow-auto leading-6 pt-5 pb-[120px] md:pb-[32px] px-7"
-      :class="layout.isMobile ? 'h-[80vh]' : 'h-[520px]'"
+      class="sidebar-background flex-1 min-h-0 overflow-auto leading-6 pt-6 pb-8 px-6"
     >
-      <Address />
-      <Languages />
+      <Highlights />
       <Skills />
+      <Languages />
     </div>
 
-    <div class="fixed md:absolute left-0 bottom-0 w-[290px] md:w-full h-[48px] bg-[#24242F] flex items-center justify-between">
-      <div class="socials flex ml-6">
-        <a
-          v-for="social of profileConstants.SOCIALS"
-          :key="social.id"
-          :href="social.url"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="hover:text-white transition-colors duration-300 ease-in px-2"
-        >
-          <FontAwesomeIcon :icon="social.icon" class="english" />
-        </a>
-      </div>
-
+    <nav
+      class="shrink-0 h-[52px] bg-[#1d1d27] border-t border-white/[0.05] flex items-center justify-between px-5"
+      aria-label="Social links"
+    >
       <a
-        class="flex items-baseline mr-6 cursor-pointer transition-colors duration-300 ease-in hover:text-white"
-        :href="CV"
+        v-for="social of profileConstants.SOCIALS"
+        :key="social.id"
+        :href="social.url"
+        :title="social.name"
+        :aria-label="social.name"
         target="_blank"
-        download="Avishek_Dangol_CV"
+        rel="noopener noreferrer"
+        class="w-9 h-9 grid place-items-center rounded-lg text-zinc-500 hover:text-yellow hover:bg-yellow/10 transition-colors duration-300 ease-in"
       >
-        <h6
-          class="cv-download-btn mr-1"
-          :data-locale="layout.locale"
-        >
-          <span
-            v-if="layout.locale === 'np'"
-            class="english"
-          >CV</span>
-
-          {{ $t('profile.download-cv') }}
-        </h6>
-        <FontAwesomeIcon :icon="faDownload" class="english" />
+        <FontAwesomeIcon :icon="social.icon" class="english text-[15px]" />
       </a>
-    </div>
+    </nav>
   </section>
 </template>
 
-<style>
+<style lang="scss">
 @use '@/sass/home.scss';
 .scrollbar-track {
   opacity: 0 !important;

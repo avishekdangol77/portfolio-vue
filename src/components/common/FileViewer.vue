@@ -1,15 +1,21 @@
 <script lang="ts" setup>
+import { computed } from 'vue'
 import { Dialog, DialogTrigger } from '@/components/ui/dialog'
 import { Button } from '@/components/ui/button'
 import RecommendationViewer from '@/views/home/components/RecommendationViewer.vue'
 import type { Recommendation } from '@/constants/home/types'
+import PdfViewer from './PdfViewer.vue'
 
-defineProps<{
+const props = defineProps<{
   file: string | null,
   recommendation?: Recommendation | null,
   type: 'recommendation' | 'certificate',
   fancyboxTag?: string,
+  title?: string,
 }>()
+
+// PDFs open in our own pdf.js viewer; images keep using Fancybox
+const isPdf = computed(() => !!props.file && /\.pdf($|[?#])/i.test(props.file))
 </script>
 
 <template>
@@ -19,8 +25,8 @@ defineProps<{
       <Button
         variant="link"
         class="arrow-btn text-yellow text-[12px] transition ease-in duration-300 font-semibold hover:no-underline p-0"
-        :data-fancybox="fancyboxTag || ''"
-        :data-src="file"
+        :data-fancybox="isPdf ? undefined : (fancyboxTag || '')"
+        :data-src="isPdf ? undefined : file"
       >
         {{ type === 'recommendation' ? $t('actions.recommendation') : $t('actions.certificate') }}
       </Button>
@@ -29,6 +35,12 @@ defineProps<{
     <RecommendationViewer
       v-if="recommendation"
       :recommendation="recommendation"
+    />
+
+    <PdfViewer
+      v-else-if="file && isPdf"
+      :file="file"
+      :title="title"
     />
   </Dialog>
 </template>

@@ -8,7 +8,9 @@
     "send-message": "SEND MESSAGE",
     "contact-me": "CONTACT ME",
     "view-on-google-map": "View on Google Map",
-    "view-latest-project": "View Latest Project"
+    "view-latest-project": "View Latest Project",
+    "open-in-new-tab": "Open in new tab",
+    "pdf-error": "Couldn't display this PDF here."
   },
   "profile": {
     "name": "Avishek Dangol",
@@ -16,6 +18,26 @@
     "country": "United Kingdom",
     "city": "London",
     "download-cv": "Download CV"
+  },
+  "sidebar": {
+    "local-time": "local time",
+    "copy-email": "Copy email",
+    "copied": "Copied",
+    "years": "Years in tech",
+    "case-studies": "case studies",
+    "recent-highlights": "Recent highlights",
+    "stack": "Stack",
+    "stack-groups": {
+      "ml": "Machine Learning",
+      "data": "Data & Statistics",
+      "web": "Web Development"
+    },
+    "languages": "Languages",
+    "levels": {
+      "native": "Native",
+      "fluent": "Fluent",
+      "conversational": "Conversational"
+    }
   },
   "labels": {
     "residence": "Residence:",
@@ -33,60 +55,7 @@
   },
   "languages": {
     "nepali": "Nepali",
-    "english": "English",
-    "hindi": "Hindi"
-  },
-  "skills": {
-    "ml": {
-      "title": "Machine Learning",
-      "data-exploration": "Data Exploration",
-      "computer-vision": "Computer Vision",
-      "natural-language-processing": "Natural Language Processing",
-      "vector-databases": "Vector Databases",
-      "semantic-search": "Semantic Search",
-      "explainable-ai": "Explainable AI"
-    },
-    "stats": {
-      "title": "Statistics",
-      "r-script": "R Scripts",
-      "bootstrapping": "Bootstrapping",
-      "time-series-analysis": "Time Series Analysis",
-      "geospatial-analysis": "Geospatial Analysis"
-    },
-    "laravel": {
-      "title": "Laravel",
-      "multi-tenancy": "Multi-Tenancy",
-      "websockets": "Web Sockets",
-      "rest-api": "REST API",
-      "testing": "Testing"
-    },
-    "vue": {
-      "title": "Vue JS",
-      "vue-cli": "Vue CLI",
-      "vuex": "State Management with Vuex",
-      "pinia": "State Management with Pinia"
-    },
-    "react": {
-      "title": "React JS",
-      "context-api": "Context API",
-      "hoc": "Higher Order Components",
-      "state-management": "State Management with Redux"
-    },
-    "node": {
-      "title": "Node JS",
-      "express": "Express JS",
-      "rest-api": "REST API",
-      "middlewares": "Middlewares",
-      "websockets": "Web Sockets"
-    }
-  },
-  "knowledge": {
-    "ml": "PyTorch, TensorFlow, Scikit-Learn",
-    "shadcn-ant": "Shadcn, Ant Design, Material UI",
-    "sql": "MySQL, PostgreSQL, SQLite",
-    "no-sql": "Prisma, MongoDB, Neo4j",
-    "css": "Bootstrap CSS, Tailwind CSS",
-    "git": "Git, GitHub, GitLab, BitBucket"
+    "english": "English"
   },
   "counter": {
     "years-experience": "Years Experience",
@@ -197,7 +166,7 @@
         "title": "Data Sharing and Analysis Workshop",
         "location": "Imperial College London, Silwood Park",
         "description": "A 3-days workshop in R programming, including data wrangling and visualisation, linear & non-linear models, time series (Linear modeling & distributions) and geospatial modeling along with tick drag activity for data sampling. Finished with a group project and presentation of predicting the incidence of Lyme disease in the UK, combining climatic data, using R and visualising the results in geospatial maps.",
-        "date": "Jun 2025"  
+        "date": "Jun 2025"
       },
       "dsa": {
         "title": "Algorithm and Data Structures",
@@ -348,6 +317,16 @@
         "description-2": "Acquired practical skills and technical knowledge through a combination of theoretical instruction and hands-on exercises, enabling proficient application of these technologies across diverse professional contexts."
       }
     },
+    "research": {
+      "title": "Research & Publications",
+      "ieee-idicaihei-2026": {
+        "title": "Say it in Plain English: LLM-Enhanced Interpretability of XAI for Dermatological Cancer Classification",
+        "position": "Paper presentation, IEEE IDICAIHEI-2026",
+        "duration": "Nov 2026",
+        "description-1": "Presented the research paper at the 4th IEEE DMIHER (DU), now AIHER (DU), International Conference on Artificial Intelligence in Healthcare, Education & Industry (IDICAIHEI-2026), held on 27–28 November 2026 (IEEE Conference ID 70421).",
+        "description-2": "The paper builds on my MSc dissertation: a Convolutional Neural Network that classifies skin cancer images across diverse skin tones, with Large Language Models explaining the model's XAI outputs in plain English. Publication in the conference proceedings is pending."
+      }
+    },
     "work": {
       "title": "Work History",
       "live": {
@@ -365,7 +344,7 @@
         "description-2": "Designed and implemented innovative strategies to elevate the volunteer experience, fostering stronger engagement and satisfaction. Proactively identified areas for operational improvement and introduced solutions that significantly enhanced team productivity and workflow efficiency."
       },
       "apa": {
-        "title": "Tribhuvan Universtity",
+        "title": "Tribhuvan University",
         "position": "Project Manager & Senior Backend Developer",
         "duration": "2024",
         "description-1": "Managed a one-time web development project for the 6th annual conference of Asian Population Association at Tribhuvan University, Nepal.",

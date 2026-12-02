@@ -1,6 +1,7 @@
 import { t } from '@/i18n'
 import covidIcon from '@/assets/icons/lockdown.png'
 
+// Set `showAsLatest: true` on an entry to feature it under "Recent highlights" in the sidebar
 export default [
   {
     id: 9,
@@ -32,6 +33,7 @@ export default [
       t('history.work.gec.description-2'),
     ],
     recommendation: 1, // Recommendation id
+    showAsLatest: true, // Featured under "Recent highlights" in the sidebar
   },
   {
     id: 7,

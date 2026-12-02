@@ -18,9 +18,10 @@ export const toastVariants = cva(
   {
     variants: {
       variant: {
-        default: 'border bg-background text-foreground',
+        // Dark theme to match the site: raised panel, light text, yellow accent edge
+        default: 'border-white/10 border-l-2 border-l-yellow bg-[#252531] text-zinc-100 shadow-black/40',
         destructive:
-                    'destructive group border-destructive bg-destructive text-destructive-foreground',
+                    'destructive group border-red-500/30 border-l-2 border-l-red-500 bg-[#2a1d22] text-red-100 shadow-black/40',
       },
     },
     defaultVariants: {

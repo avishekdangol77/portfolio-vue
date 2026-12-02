@@ -6,6 +6,7 @@ export default defineStore('layout', {
     showingSidebar: false,
     locale: localStorage.locale ?? 'en-GB',
     currentBreakpoint: 'md',
+    preloaderDone: false,
   }),
   getters: {
     isMobile(): boolean {

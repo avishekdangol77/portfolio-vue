@@ -1,23 +1,44 @@
 /** Header Sidebar */
 .profile-name {
-  font-size: 14px;
-  margin: 0.5rem auto;
+  font-size: 15px;
+  letter-spacing: .01em;
+  margin: 0 0 3px;
 
   &[data-locale="np"] {
     font-size: 20px;
     margin: 0.2rem auto;
-
-    .tick-icon {
-      margin-bottom: 0.2rem;
-    }
   }
 }
 
-.cv-download-btn {
+.profile-position {
+  font-size: 11px !important;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+
+.profile-location {
   font-size: 12px;
 
   &[data-locale="np"] {
     font-size: 16px;
+  }
+}
+
+.sidebar-btn {
+  height: 38px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: all .3s ease-in;
+
+  &:focus-visible {
+    outline: 2px solid var(--yellow);
+    outline-offset: 2px;
   }
 }
 

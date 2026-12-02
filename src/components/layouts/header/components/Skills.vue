@@ -1,84 +1,90 @@
 <script setup lang="ts">
-import progressBar from 'progressbar.js'
-import { onMounted } from 'vue'
-import progressConstants from '@/constants/profile/progress'
 import profileConstants from '@/constants/profile/profile'
-import { faCheck } from '@fortawesome/free-solid-svg-icons'
-import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
-import {
-  Accordion, AccordionContent, AccordionItem, AccordionTrigger,
-} from '@/components/ui/accordion'
-import { onEnterSlideUpAnimation } from '@/lib/animations'
+import useLayoutStore from '@/stores/layout'
+import SectionLabel from './SectionLabel.vue'
 
-onMounted(() => {
-  profileConstants.SKILLS.forEach((skill, index) => {
-    const skillBar = new progressBar.Line(`#${skill.id}`, {
-      ...progressConstants.LINE,
-      duration: 1500 + (index + 1) * 200,
-    })
-    if (skillBar && skillBar.text) {
-      skillBar.text.style.color = 'rgb(140, 140, 142)'
-      skillBar.text.classList.add('english')
-      skillBar.animate(skill.value / 100)
-    }
-  })
-})
+const layout = useLayoutStore()
 </script>
 
 <template>
-  <div class="skills">
-    <!-- Major Skills -->
-    <div class="border-b border-zinc-700 pb-6 mt-8">
-      <Accordion type="single" collapsible>
-        <AccordionItem
-          v-for="skill of profileConstants.SKILLS"
-          :key="skill.label"
-          class="mb-4 border-0"
-          :value="skill.label"
-        >
-          <AccordionTrigger
-            class="py-0 hover:text-white hover:no-underline"
-            @click="onEnterSlideUpAnimation(`${skill.id}-skills`)"
-          >
-            <div class="flex flex-col items-start border-0">
-              <p class="text-white english">{{ skill.label }}</p>
-              <div :id="skill.id" />
-            </div>
-          </AccordionTrigger>
+  <div class="mt-6">
+    <SectionLabel :label="$t('sidebar.stack')" />
 
-          <AccordionContent class="mt-4">
-            <div
-              v-for="child of skill.children"
-              :key="child"
-              class="mb-1"
-              :class="`${skill.id}-skills`"
-            >
-              <FontAwesomeIcon :icon="faCheck" class="text-green-500 mx-2" />
-              <span class="english text-gray-400 text-[12px]">{{ child }}</span>
-            </div>
-          </AccordionContent>
-        </AccordionItem>
-      </Accordion>
-    </div>
-
-    <!-- Minor Skills -->
-    <div class="border-b border-zinc-700 pb-6 mt-8">
-      <div
-        v-for="knowledge of profileConstants.KNOWLEDGE"
-        :key="knowledge"
-      >
-        <div class="flex items-center">
-          <FontAwesomeIcon :icon="faCheck" class="text-yellow english mr-1" />
-          <p class="english">{{ knowledge }}</p>
-        </div>
+    <div
+      v-for="(group, index) of profileConstants.STACK"
+      :key="group.key"
+      class="mb-5 last:mb-0"
+    >
+      <div class="flex items-baseline justify-between">
+        <h6 class="english text-white text-[12.5px] font-medium">
+          {{ $t(`sidebar.stack-groups.${group.key}`) }}
+        </h6>
+        <span class="english-font-only text-[10.5px] text-zinc-600 tabular-nums">{{ group.items.length }}</span>
       </div>
+
+      <!-- Animated accent line (successor of the old progress bars) -->
+      <div class="relative h-[2px] mt-1.5 rounded-full bg-white/[0.05] overflow-hidden">
+        <div
+          class="stack-line"
+          :class="{ 'is-animating': layout.preloaderDone }"
+          :style="{ animationDelay: `${300 + index * 200}ms` }"
+        />
+      </div>
+
+      <ul class="flex flex-wrap gap-1.5 mt-3">
+        <li
+          v-for="item of group.items"
+          :key="item"
+          class="english stack-chip"
+        >
+          {{ item }}
+        </li>
+      </ul>
     </div>
   </div>
 </template>
 
-<style lang="scss">
-.skills .progressbar-text {
-  left: 95% !important;
-  top: -12px !important;
+<style scoped>
+.stack-line {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--yellow) 0%, rgba(255, 193, 7, .55) 70%, rgba(255, 193, 7, .15) 100%);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+
+/* Starts once the preloader has gone, so the animation is actually seen */
+.stack-line.is-animating {
+  animation: stack-line-grow 1.5s cubic-bezier(.65, 0, .35, 1) forwards;
+}
+
+@keyframes stack-line-grow {
+  to { transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stack-line,
+  .stack-line.is-animating {
+    animation: none;
+    transform: none;
+  }
+}
+
+.stack-chip {
+  font-size: 10.5px !important;
+  line-height: 1;
+  color: #b4b4bd;
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .025);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .07);
+  transition: color .25s ease, box-shadow .25s ease;
+  cursor: default;
+}
+
+.stack-chip:hover {
+  color: #fff;
+  box-shadow: inset 0 0 0 1px rgba(255, 193, 7, .45);
 }
 </style>

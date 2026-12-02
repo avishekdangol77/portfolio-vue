@@ -51,6 +51,7 @@ const preloaderComplete: Ref<boolean> = ref(false)
 watch(preloaderComplete, (value: boolean) => {
   if (value) {
     showLoader.value = false
+    layout.preloaderDone = true
 
     nextTick(() => {
       Scrollbar.use(DisableScroll)

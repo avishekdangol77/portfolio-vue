@@ -39,7 +39,7 @@ onMounted(() => {
         <!-- Header details start -->
         <div class="w-full flex justify-between items-start flex-wrap">
           <div>
-            <CardTitle class="english text-white mb-1">{{ item.title }}</CardTitle>
+            <CardTitle class="english text-white leading-snug mb-1">{{ item.title }}</CardTitle>
             <CardDescription class="italic text-stone-500 mb-1 md:mb-0">
               <!-- For Work Card -->
               <span v-if="item.address" class="block">{{ item.address }}</span>
@@ -81,6 +81,7 @@ onMounted(() => {
          :recommendation="recommendations.find(r => r.id === item.recommendation) || null"
          :type="item.recommendation ? 'recommendation' : 'certificate'"
          :fancyboxTag="item.recommendation ? '' : 'certificate'"
+         :title="item.title"
        />
       <!-- File viewer modal ends -->
     </CardContent>
