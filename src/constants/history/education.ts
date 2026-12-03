@@ -4,7 +4,7 @@ import BBS from '@/assets/certifications/BBS.jpg'
 import PGDiploma from '@/assets/certifications/PGDiploma.jpg'
 import MSc from '@/assets/certifications/MSc.png'
 
-// Set `showAsLatest: true` on an entry to feature it under "Recent highlights" in the sidebar
+// Newest first. Same optional fields as work.ts (`showAsLatest`, `skills`, `projects`, `related`)
 export default [
   {
     id: 5,
@@ -17,6 +17,9 @@ export default [
       t('history.education.msc-ai.description-3'),
     ],
     file: MSc,
+    skills: ['Python', 'R', 'PyTorch', 'TensorFlow', 'Scikit-Learn'],
+    projects: ['skin-cancer-detection'],
+    related: 'research-1', // The conference paper that came out of the dissertation
   },
   {
     id: 4,
@@ -27,8 +30,10 @@ export default [
     description: [
       t('history.education.pg.description-1'),
       t('history.education.pg.description-2'),
+      t('history.education.pg.description-3'),
     ],
     file: PGDiploma,
+    skills: ['C', 'C++', 'JavaScript', 'PHP', 'MySQL'],
   },
   {
     id: 2,

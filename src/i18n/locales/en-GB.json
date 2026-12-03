@@ -330,39 +330,42 @@
     }
   },
   "history": {
+    "sections-label": "Jump to a section",
+    "see-also": "See also",
     "education": {
       "title": "Education",
       "msc-ai": {
         "title": "MSc Artificial Intelligence",
         "university": "UWE Bristol",
-        "duration": "2024 - 2025",
-        "description-1": "Started with foundational studies in search and optimisation, statistical inference, and core machine learning algorithms, progressively advancing into cutting-edge domains including deep learning, computer vision, natural language processing, big data analytics, knowledge-based and hybrid systems, and advanced statistical methods.",
-        "description-2": "Developed skills in programming languages and machine learning frameworks, including Python, R, PyTorch, TensorFlow, and Scikit-Learn. Gained hands-on experience in data analysis, model development, and fine-tuning through practical projects and assignments, along with reproducible and ethical AI practices.",
-        "description-3": "Finished with a dissertation group project of 'LLM-Enhanced Interpretability of Explainable AI (XAI) for Dermatological Cancer Classification', building a Convolutional Neural Network (CNN) model to classify skin cancer images on diverse skin tones, and integrating Large Language Models (LLMs) to enhance the interpretability of the model's predictions."
+        "duration": "2024 – 2025",
+        "description-1": "Covered machine learning, deep learning, computer vision, NLP, big data analytics, knowledge-based and hybrid systems, and statistics",
+        "description-2": "Built and fine-tuned models in hands-on projects, with a focus on reproducible and ethical AI",
+        "description-3": "Dissertation (group project): LLM-enhanced interpretability of explainable AI for skin cancer classification, with a CNN trained across diverse skin tones"
       },
       "pg": {
         "title": "PG Diploma in Computer Application",
         "institution": "Kantipur City College",
         "university": "Purbanchal University",
         "duration": "2022",
-        "description-1": "Built a solid theoretical and practical foundation in software development, gaining proficiency in programming languages, including C, C++, JavaScript, and PHP. Acquired hands-on experience with database management systems, digital systems, data structure and algorithms, computer networking, and data communication protocols. Developed a strong command of key mathematical concepts including discrete mathematics, linear algebra, calculus, probability, and statistics, building analytical and problem-solving capabilities.",
-        "description-2": "Collaborated on a capstone group project to develop an 'Incident Reporting System' using C and MySQL. The team created a console-based executable application designed to systematically log and manage incident reports. Key features included user authentication and authorisation, dynamic incident logging, and the ability to filter reports based on multiple criteria to enhance data retrieval and usability."
+        "description-1": "Studied programming (C, C++, JavaScript, PHP), databases, data structures and algorithms, networking and digital systems",
+        "description-2": "Built a mathematical foundation in discrete maths, linear algebra, calculus, probability and statistics",
+        "description-3": "Capstone (group project): a console-based Incident Reporting System in C and MySQL with authentication, incident logging and multi-criteria filtering"
       },
       "bbs": {
         "title": "Bachelors in Business Studies",
         "institution": "Nepal Kasthamandap College",
         "university": "Tribhuvan University",
-        "duration": "2015 - 2019",
-        "description-1": "Developed a comprehensive foundation in business and management by exploring a wide range of topics, including mathematics, statistics, accounting, human resource management, economics, finance, and entrepreneurship. Built strong conceptual understanding and practical knowledge across business, financial systems, and administrative functions, forming a holistic perspective on organizational strategy and operations",
-        "description-2": "Completed an individual capstone project focused on profit analysis of a local bank. Conducted in-depth research and examined five years of the bank's annual reports to evaluate financial trends, performance drivers, and areas for strategic improvement. Delivered a comprehensive report demonstrating proficiency in financial analysis and research methodology."
+        "duration": "2015 – 2019",
+        "description-1": "Studied accounting, finance, economics, statistics, human resource management and entrepreneurship",
+        "description-2": "Capstone: a profit analysis of a local bank, using five years of annual reports to find financial trends, performance drivers and areas for improvement"
       },
       "swift": {
         "title": "SWIFT Computer Course",
         "institution": "NIIT",
         "university": "India",
         "duration": "2014",
-        "description-1": "Gained a well-rounded understanding of essential computer skills, including proficiency in Microsoft Office Suite, foundational knowledge of graphic design principles, and an introduction to core web development concepts. Built practical capabilities in digital productivity, visual communication, and website structure and design.",
-        "description-2": "Acquired practical skills and technical knowledge through a combination of theoretical instruction and hands-on exercises, enabling proficient application of these technologies across diverse professional contexts."
+        "description-1": "Learned Microsoft Office, graphic design principles and the basics of web development",
+        "description-2": "Combined theory with hands-on exercises"
       }
     },
     "research": {
@@ -371,46 +374,56 @@
         "title": "Say it in Plain English: LLM-Enhanced Interpretability of XAI for Dermatological Cancer Classification",
         "position": "Paper presentation, IEEE IDICAIHEI-2026",
         "duration": "Nov 2026",
-        "description-1": "Presented the research paper at the 4th IEEE DMIHER (DU), now AIHER (DU), International Conference on Artificial Intelligence in Healthcare, Education & Industry (IDICAIHEI-2026), held on 27–28 November 2026 (IEEE Conference ID 70421).",
-        "description-2": "The paper builds on my MSc dissertation: a Convolutional Neural Network that classifies skin cancer images across diverse skin tones, with Large Language Models explaining the model's XAI outputs in plain English. Publication in the conference proceedings is pending."
+        "description-1": "Presented at IDICAIHEI-2026, the 4th International Conference on Artificial Intelligence in Healthcare, Education & Industry by IEEE DMIHER (DU), now AIHER (DU), on 27–28 November 2026 (IEEE Conference ID 70421)",
+        "description-2": "Builds on my MSc dissertation: a CNN that classifies skin cancer images across diverse skin tones",
+        "description-3": "Explains each prediction with an XAI framework combining Grad-CAM, SHAP and Influence Functions",
+        "description-4": "Uses Large Language Models to explain the model's XAI outputs in plain English",
+        "description-5": "Publication in the conference proceedings is pending"
       }
     },
     "work": {
       "title": "Work History",
       "live": {
         "title": "Live Digital Recruitment Limited",
-        "position": "AI Engineer Internship (Contract)",
+        "position": "AI Engineer Internship (One-month contract)",
         "duration": "Sep 2025",
-        "description-1": "Engaged in a contract-based internship focused on designing and deploying a modular ETL pipeline to streamline data ingestion, transformation, and loading processes. Utilised Python and Apache Airflow to orchestrate workflows, ensuring efficient data processing and integration across multiple sources.",
-        "description-2": "Deployed ETL solutions on cloud platforms, leveraging Google Cloud Platform (GCP) services to ensure scalability, reliability, and performance."
+        "description-1": "Designed and deployed a modular ETL pipeline for data ingestion, transformation and loading",
+        "description-2": "Orchestrated workflows with Python and Apache Airflow, integrating data from multiple sources",
+        "description-3": "Deployed the pipeline on Google Cloud Platform for scalability, reliability and performance"
       },
       "grw": {
         "title": "Grass Roots Web (GRW)",
         "position": "Head of Operations, Voluntary",
-        "duration": "2024 - 2025",
-        "description-1": "Directed a global team of volunteers to deliver high-impact websites for charities and small businesses. Oversaw daily operations, coordinated cross-functional efforts, and ensured timely execution of all initiatives. Took responsibility to onboard new volunteers and ensure their smooth journey with GrassRootsWeb.",
-        "description-2": "Designed and implemented innovative strategies to elevate the volunteer experience, fostering stronger engagement and satisfaction. Proactively identified areas for operational improvement and introduced solutions that significantly enhanced team productivity and workflow efficiency."
+        "duration": "2024 – 2025",
+        "description-1": "Directed a global team of volunteers building websites for charities and small businesses",
+        "description-2": "Ran daily operations and coordinated cross-functional work to keep initiatives on schedule",
+        "description-3": "Onboarded new volunteers and redesigned the volunteer experience to strengthen engagement",
+        "description-4": "Spotted operational bottlenecks and introduced fixes that improved team productivity"
       },
       "apa": {
         "title": "Tribhuvan University",
         "position": "Project Manager & Senior Backend Developer",
         "duration": "2024",
-        "description-1": "Managed a one-time web development project for the 6th annual conference of Asian Population Association at Tribhuvan University, Nepal.",
-        "description-2": "Actively interacted with clients to understand their requirements, developed software requirement specification (SRS) and transformed them into clear action plans for my agile team. Conducted daily stand-up meetings to ensure project transparency, optimal productivity and timely delivery.",
-        "description-3": "Furthermore, I provided continuous guidance to the front-end design and development team along with handling the server-side logic, developing APIs, designing database structure and writing test cases."
+        "description-1": "Managed the website project for the 6th annual conference of the Asian Population Association at Tribhuvan University, Nepal",
+        "description-2": "Gathered client requirements, wrote the software requirement specification (SRS) and turned it into action plans for an agile team",
+        "description-3": "Ran daily stand-ups to keep the project transparent and on schedule",
+        "description-4": "Built the server side (APIs, database design and test cases) while guiding the front-end team"
       },
       "gec": {
         "title": "Global English Campus (GEC)",
         "position": "Full-stack Web Developer",
-        "duration": "2022 - 2026",
-        "description-1": "Worked as a full-stack developer across diverse projects, delivering new features, resolving complex bugs, and refactoring legacy code to align with industry best practices. Collaborated within cross-functional teams, demonstrating strong communication and mutual respect to ensure smooth execution of tasks..",
-        "description-2": "Contributed to three distinct projects: an AI-enhanced online learning platform (Global English Campus), a collaborative work management system with integrated chat microservices (Workzone1), and a node-based AI development environment for automated workflows (Datablock AI)."
+        "duration": "2022 – 2026",
+        "description-1": "Delivered new features, fixed complex bugs and refactored legacy code to current best practices",
+        "description-2": "Worked across three products: an AI-enhanced online learning platform (Global English Campus), a work management system with chat microservices (Workzone1) and a node-based AI workflow builder (Datablock AI)",
+        "description-3": "Collaborated closely within cross-functional teams"
       },
       "autonomous": {
         "title": "Autonomous Technology",
         "position": "Full-stack Web Developer",
-        "duration": "2021 - 2022",
-        "description-1": "Led the development and management of all client projects, alongside the company's internal website and custom CRM web application. Ensured consistent delivery of high-quality solutions by balancing external requirements with in-house platform optimisation, contributing to both client satisfaction and operational efficiency."
+        "duration": "2021 – 2022",
+        "description-1": "Led development and management of all client projects",
+        "description-2": "Built and maintained the company's own website and custom CRM web application",
+        "description-3": "Balanced client requirements with in-house platform work to deliver consistently"
       },
       "covid": {
         "title": "COVID-19 LOCKDOWN",
@@ -420,22 +433,26 @@
       "ics": {
         "title": "ICS Raleigh",
         "position": "Volunteer",
-        "duration": "Jun 2019 - Sep 2019",
-        "description-1": "Worked as part of a team of fifteen in Gorkha, Nepal to promote off-season farming and sustainable development. Contributed to community outreach initiatives to raise awareness around key social issues, and led construction of polytunnels to support year-round agricultural productivity and local resilience."
+        "duration": "Jun 2019 – Sep 2019",
+        "description-1": "Worked in a team of fifteen in Gorkha, Nepal, promoting off-season farming and sustainable development",
+        "description-2": "Led construction of polytunnels to support year-round farming",
+        "description-3": "Ran community outreach on key social issues"
       },
       "freelance": {
         "title": "Freelance",
         "position": "Graphics Designer",
-        "duration": "2017 - 2018",
-        "description-1": "Designed a wide range of visual assets—including logos, brochures, menu layouts, web banners, and responsive web templates—for multiple companies across diverse industries. Delivered cohesive branding solutions that enhanced user engagement and aligned with each client's identity and strategic goals."
+        "duration": "2017 – 2018",
+        "description-1": "Designed logos, brochures, menus, web banners and responsive web templates for companies across industries",
+        "description-2": "Delivered branding that matched each client's identity and goals"
       },
       "dbros": {
         "title": "DBROS Technology",
         "position": "Graphics Designer",
-        "duration": "2015 - 2016",
-        "description-1": "Produced a diverse array of digital designs for both the company and its clients, including responsive web templates, animated GIF advertisements, and promotional banners."
+        "duration": "2015 – 2016",
+        "description-1": "Produced digital designs for the company and its clients: responsive web templates, animated GIF adverts and promotional banners"
       }
-    }
+    },
+    "projects-label": "Projects"
   },
   "contact": {
     "title": "Contact Information",

@@ -72,7 +72,7 @@ const changeLocale = (language: string): void => {
             <router-link
               v-for="navigation of navigations"
               :key="navigation.name"
-              class="block p-2 nav-list mx-4 text-[11px] upp font-medium cursor-pointer hover:active-nav"
+              class="block p-2 nav-list mx-4 text-[11px] font-medium cursor-pointer focus-visible:outline-none"
               :class="{'active-nav': isActiveRoute(navigation.name) }"
               :to="{ name: navigation.name }"
               @click="layout.toggleSidebar(false)"

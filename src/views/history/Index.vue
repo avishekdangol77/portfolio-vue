@@ -1,13 +1,18 @@
 <script setup lang="ts">
-import { nextTick, watch } from 'vue'
+import {
+  nextTick, onBeforeUnmount, onMounted, watch,
+} from 'vue'
 import { useRoute } from 'vue-router'
 import { useHead } from '@vueuse/head'
+import { Fancybox } from '@fancyapps/ui'
+import '@fancyapps/ui/dist/fancybox/fancybox.css'
 import scrollToElement from '@/lib/scrollToElement'
 import education from '@/constants/history/education'
 import work from '@/constants/history/work'
 import research from '@/constants/history/research'
 import useLayout from '@/stores/layout'
 import HistoryCard from '@/views/history/components/HistoryCard.vue'
+import type { HistoryItem } from '@/views/history/components/types'
 
 const layout = useLayout()
 const route = useRoute()
@@ -27,6 +32,20 @@ watch(
   { immediate: true },
 )
 
+/** Work first: it's what most visitors come for. Research and education share the second column. */
+const sections: Array<{ key: string, items: HistoryItem[] }> = [
+  { key: 'work', items: work },
+  { key: 'research', items: research },
+  { key: 'education', items: education },
+]
+
+/** Card titles by page id (e.g. research-1), for the "See also" links between cards */
+const titles = Object.fromEntries(sections.flatMap(({ key, items }) => items.map(item => [`${key}-${item.id}`, item.title])))
+
+/** Certificate images open in Fancybox (PDFs use the in-page viewer instead) */
+onMounted(() => Fancybox.bind("[data-fancybox='certificate']"))
+onBeforeUnmount(() => Fancybox.unbind("[data-fancybox='certificate']"))
+
 useHead({
   title: 'Education & Work History | Avishek Dangol',
   meta: [
@@ -42,81 +61,55 @@ useHead({
 </script>
 
 <template>
-  <section class="english pl-4 md:pl-7 w-[98%]">
-    <div class="grid md:grid-cols-2 gap-2 pt-2">
-      <!-- Left column: research & publications, then education -->
-      <div>
-        <!-- Research & publications starts -->
-        <h4
-          :data-locale="layout.locale"
-          class="heading english-font-only text-[17px] text-white font-semibold my-5 text-center md:text-left"
+  <section class="english text-white pl-4 md:pl-7 w-[98%]">
+    <!-- Quick links to each section on phones, where they're stacked -->
+    <div class="md:hidden pt-5 pr-2">
+      <nav class="flex flex-wrap gap-2" :aria-label="$t('history.sections-label')">
+        <button
+          v-for="section of sections"
+          :key="section.key"
+          type="button"
+          class="px-3 py-1 rounded-full text-[12px] font-semibold text-zinc-300 bg-white/[0.03] ring-1 ring-inset ring-white/[0.08] hover:text-white"
+          @click="scrollToElement(section.key)"
         >
-          {{ $t('history.research.title') }}
-        </h4>
+          {{ $t(`history.${section.key}.title`) }}
+        </button>
+      </nav>
+    </div>
 
-        <div class="timeline">
-          <div
-            v-for="paper of research"
-            :id="`research-${paper.id}`"
-            :key="paper.id"
-            class="timeline-item"
-          >
-            <div class="timeline-mark-light"></div>
-            <div class="timeline-mark"></div>
-
-            <HistoryCard :item="paper" />
-          </div>
-        </div>
-        <!-- Research & publications ends -->
-
-        <!-- Education starts -->
-        <h4
-          :data-locale="layout.locale"
-          class="heading text-[17px] text-white font-semibold my-5 text-center md:text-left"
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 xl:gap-x-12 pr-2 md:pr-0">
+      <!-- Work in the first column; research and education in the second -->
+      <div v-for="column of [sections.slice(0, 1), sections.slice(1)]" :key="column[0].key">
+        <section
+          v-for="section of column"
+          :id="section.key"
+          :key="section.key"
+          class="mt-8 md:first:mt-5"
         >
-          {{ $t('history.education.title') }}
-        </h4>
-
-        <div class="timeline">
-          <div
-            v-for="course of education"
-            :id="`education-${course.id}`"
-            :key="course.id"
-            class="timeline-item"
+          <h4
+            :data-locale="layout.locale"
+            class="heading english-font-only font-semibold mb-5"
           >
-            <div class="timeline-mark-light"></div>
-            <div class="timeline-mark"></div>
+            {{ $t(`history.${section.key}.title`) }}
+          </h4>
 
-            <HistoryCard :item="course" />
-          </div>
-        </div>
-        <!-- Education ends -->
+          <ol class="timeline">
+            <li
+              v-for="item of section.items"
+              :id="`${section.key}-${item.id}`"
+              :key="item.id"
+              class="timeline-item"
+              :class="{ 'is-milestone': item.milestone }"
+            >
+              <span class="timeline-mark" aria-hidden="true" />
+              <HistoryCard
+                :item="item"
+                :related-title="item.related ? titles[item.related] : undefined"
+              />
+            </li>
+          </ol>
+        </section>
       </div>
-
-      <!-- Work history starts -->
-      <div>
-        <h4
-          :data-locale="layout.locale"
-          class="heading text-[17px] text-white font-semibold my-5 text-center md:text-left"
-        >
-          {{ $t('history.work.title') }}
-        </h4>
-
-        <div class="timeline">
-          <div
-            v-for="commission of work"
-            :id="`work-${commission.id}`"
-            :key="commission.id"
-            class="timeline-item"
-          >
-            <div class="timeline-mark-light"></div>
-            <div class="timeline-mark"></div>
-
-            <HistoryCard :item="commission" />
-          </div>
-        </div>
-      </div>
-      <!-- Work history ends -->
     </div>
 
     <slot name="footer" />
@@ -124,9 +117,60 @@ useHead({
 </template>
 
 <style lang="scss" scoped>
-@use '@/sass/history.scss';
+/* Timeline: a thin rail down the left, a ring on it beside each card */
+.timeline {
+  position: relative;
+  padding-left: 28px;
 
-/* Brief highlight on the card a sidebar link pointed to */
+  &::before {
+    content: '';
+    position: absolute;
+    top: 8px;
+    bottom: 8px;
+    left: 6px;
+    width: 1px;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, .14), rgba(255, 255, 255, .04));
+  }
+}
+
+.timeline-item {
+  position: relative;
+  padding-bottom: 20px;
+
+  &:last-child {
+    padding-bottom: 0;
+  }
+}
+
+.timeline-mark {
+  position: absolute;
+  top: 26px; // level with the date line in the card
+  left: -28px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 3px solid #FFC107;
+  background: #1e1e28;
+  box-shadow: 0 0 0 4px #1e1e28;
+  transition: box-shadow .3s ease;
+}
+
+.timeline-item:hover .timeline-mark {
+  box-shadow: 0 0 0 4px #1e1e28, 0 0 0 7px rgba(255, 193, 7, .18);
+}
+
+/* Milestones: a smaller, hollow mark, centred on the line of text */
+.timeline-item.is-milestone .timeline-mark {
+  top: 50%;
+  left: -26px;
+  width: 9px;
+  height: 9px;
+  margin-top: -4px;
+  border-width: 2px;
+  border-color: rgba(255, 193, 7, .6);
+}
+
+/* Brief highlight on the card a link pointed to */
 .timeline-item.is-targeted :deep(.timeline-content) {
   animation: target-flash 2.2s ease-out;
 }

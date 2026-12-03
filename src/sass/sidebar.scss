@@ -4,6 +4,16 @@
   color: #f1f1f1;
 }
 
+/* Nav links: brighten on hover, like the current page */
+.nav-list {
+  transition: color .3s ease;
+
+  &:hover,
+  &:focus-visible {
+    color: #f1f1f1;
+  }
+}
+
 .sidebar-closed {
   transform: translateX(60%);
 

@@ -1,8 +1,27 @@
 import { t } from '@/i18n'
 import covidIcon from '@/assets/icons/lockdown.png'
 
-// Set `showAsLatest: true` on an entry to feature it under "Recent highlights" in the sidebar
+/**
+ * Everything I've done, newest first.
+ * Set `showAsLatest: true` on an entry to feature it under "Recent highlights" in the sidebar.
+ * Optional: `skills` (shown as tags), `projects` (portfolio project keys, linked from the card),
+ * `related` (the id of another card on the History page) and `milestone` (a compact marker, not a card).
+ */
 export default [
+  {
+    id: 8,
+    title: t('history.work.gec.title'),
+    position: t('history.work.gec.position'),
+    duration: t('history.work.gec.duration'),
+    description: [
+      t('history.work.gec.description-1'),
+      t('history.work.gec.description-2'),
+      t('history.work.gec.description-3'),
+    ],
+    recommendation: 1, // Recommendation id
+    projects: ['global-english-campus', 'workzone', 'datablock-ai'],
+    showAsLatest: true, // Featured under "Recent highlights" in the sidebar
+  },
   {
     id: 9,
     title: t('history.work.live.title'),
@@ -11,7 +30,9 @@ export default [
     description: [
       t('history.work.live.description-1'),
       t('history.work.live.description-2'),
+      t('history.work.live.description-3'),
     ],
+    skills: ['Python', 'Apache Airflow', 'Google Cloud Platform', 'ETL'],
   },
   {
     id: 1,
@@ -21,19 +42,9 @@ export default [
     description: [
       t('history.work.grw.description-1'),
       t('history.work.grw.description-2'),
+      t('history.work.grw.description-3'),
+      t('history.work.grw.description-4'),
     ],
-  },
-  {
-    id: 8,
-    title: t('history.work.gec.title'),
-    position: t('history.work.gec.position'),
-    duration: t('history.work.gec.duration'),
-    description: [
-      t('history.work.gec.description-1'),
-      t('history.work.gec.description-2'),
-    ],
-    recommendation: 1, // Recommendation id
-    showAsLatest: true, // Featured under "Recent highlights" in the sidebar
   },
   {
     id: 7,
@@ -44,8 +55,10 @@ export default [
       t('history.work.apa.description-1'),
       t('history.work.apa.description-2'),
       t('history.work.apa.description-3'),
+      t('history.work.apa.description-4'),
     ],
     recommendation: 2, // Recommendation id
+    projects: ['asian-population-association'],
   },
   {
     id: 2,
@@ -54,6 +67,8 @@ export default [
     duration: t('history.work.autonomous.duration'),
     description: [
       t('history.work.autonomous.description-1'),
+      t('history.work.autonomous.description-2'),
+      t('history.work.autonomous.description-3'),
     ],
   },
   {
@@ -62,6 +77,7 @@ export default [
     position: t('history.work.covid.position'),
     duration: t('history.work.covid.duration'),
     icon: covidIcon,
+    milestone: true,
   },
   {
     id: 4,
@@ -70,6 +86,8 @@ export default [
     duration: t('history.work.ics.duration'),
     description: [
       t('history.work.ics.description-1'),
+      t('history.work.ics.description-2'),
+      t('history.work.ics.description-3'),
     ],
   },
   {
@@ -79,6 +97,7 @@ export default [
     duration: t('history.work.freelance.duration'),
     description: [
       t('history.work.freelance.description-1'),
+      t('history.work.freelance.description-2'),
     ],
   },
   {

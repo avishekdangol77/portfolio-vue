@@ -111,11 +111,11 @@ const onKeydown = (event: KeyboardEvent): void => {
       <p class="shrink-0 text-zinc-600 tabular-nums">{{ current + 1 }} / {{ snapshots.length }}</p>
     </div>
 
-    <!-- Thumbnails -->
+    <!-- Thumbnails (padded so the scrolling strip doesn't clip the active ring) -->
     <div
       v-if="snapshots.length > 1"
       ref="thumbStrip"
-      class="mt-3 flex gap-2.5 overflow-x-auto pb-2 thumb-strip"
+      class="mt-2 -mx-1 px-1 pt-1 pb-2 flex gap-2.5 overflow-x-auto thumb-strip"
     >
       <button
         v-for="(snapshot, index) of snapshots"

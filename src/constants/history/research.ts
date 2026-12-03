@@ -15,8 +15,14 @@ export default [
     description: [
       t('history.research.ieee-idicaihei-2026.description-1'),
       t('history.research.ieee-idicaihei-2026.description-2'),
+      t('history.research.ieee-idicaihei-2026.description-3'),
+      t('history.research.ieee-idicaihei-2026.description-4'),
+      t('history.research.ieee-idicaihei-2026.description-5'),
     ],
     file: IEEEPresentationCertificate,
     showAsLatest: true,
+    skills: ['CNN', 'Explainable AI', 'LLMs'],
+    projects: ['skin-cancer-detection'],
+    related: 'education-5', // The MSc it builds on
   },
 ]
