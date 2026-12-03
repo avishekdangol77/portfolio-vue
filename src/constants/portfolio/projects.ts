@@ -112,8 +112,7 @@ const projects: Array<Project> = [
     id: 1,
     key: 'asian-population-association',
     thumbnail: projectSnapshots['asian-population-association'].thumbnail,
-    clientAbbr: true,
-    clientUrl: 'https://www.cdps.edu.np',
+    clientUrl: 'https://tu.edu.np',
     googleMapUrl: 'https://maps.app.goo.gl/reDRSqxP9nZkos859',
     snapshots: <Snapshot[]>projectSnapshots['asian-population-association'].snapshots,
     skills: ['Laravel', 'React JS', 'REST API', 'Ant Design', 'Tailwind CSS'],
@@ -136,7 +135,7 @@ const projects: Array<Project> = [
       'smooth-user-experience',
       'user-management',
     ],
-    url: 'https://apa-cdpstu.org',
+    // url: 'https://apa-cdpstu.org', (site no longer live)
     isClient: true,
     field: 'web'
   },

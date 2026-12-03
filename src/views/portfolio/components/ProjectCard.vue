@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
-import { faArrowRight } from '@fortawesome/free-solid-svg-icons'
+import { faArrowRight, faGlobe } from '@fortawesome/free-solid-svg-icons'
+import { faGithub } from '@fortawesome/free-brands-svg-icons'
 import { Card } from '@/components/ui/card'
 import type { Project } from '@/constants/portfolio/types'
 
@@ -20,9 +21,12 @@ const hiddenSkillCount = computed(() => props.project.skills.length - shownSkill
 </script>
 
 <template>
-  <RouterLink
-    :to="{ name: 'project', params: { project: project.key } }"
-    class="group block rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow"
+  <!--
+    The title's link is stretched over the whole card, so the card stays clickable
+    while the live-site and GitHub icons can be links of their own (links can't nest).
+  -->
+  <article
+    class="group relative rounded-xl"
     :class="{ 'md:col-span-2': featured }"
   >
     <Card
@@ -69,7 +73,12 @@ const hiddenSkillCount = computed(() => props.project.skills.length - shownSkill
           class="mt-2 font-semibold text-white leading-snug group-hover:text-yellow transition-colors duration-300"
           :class="featured ? 'text-[15px] md:text-[21px]' : 'text-[15px]'"
         >
-          {{ $t(`portfolio.projects.${project.key}.title`) }}
+          <RouterLink
+            :to="{ name: 'project', params: { project: project.key } }"
+            class="[font-weight:inherit] focus-visible:outline-none after:absolute after:inset-0 after:rounded-xl focus-visible:after:ring-2 focus-visible:after:ring-yellow"
+          >
+            {{ $t(`portfolio.projects.${project.key}.title`) }}
+          </RouterLink>
         </h5>
 
         <p
@@ -87,14 +96,46 @@ const hiddenSkillCount = computed(() => props.project.skills.length - shownSkill
             <span v-if="hiddenSkillCount > 0" class="ml-2 text-zinc-600">+{{ hiddenSkillCount }}</span>
           </p>
 
-          <span
-            class="shrink-0 w-7 h-7 grid place-items-center rounded-full ring-1 ring-inset ring-white/10 text-zinc-500 group-hover:bg-yellow group-hover:ring-yellow group-hover:text-[#191923] transition-colors duration-300"
-            aria-hidden="true"
-          >
-            <FontAwesomeIcon :icon="faArrowRight" class="text-[10px] -rotate-45 group-hover:rotate-0 transition-transform duration-300" />
-          </span>
+          <div class="shrink-0 flex items-center gap-1.5">
+            <!-- Sit above the stretched card link, so these open the live site / repo instead -->
+            <a
+              v-if="project.url"
+              :href="project.url"
+              target="_blank"
+              rel="noopener noreferrer"
+              :title="$t('portfolio.visit-site')"
+              :aria-label="`${$t('portfolio.visit-site')}: ${$t(`portfolio.projects.${project.key}.title`)}`"
+              class="icon-link"
+            >
+              <FontAwesomeIcon :icon="faGlobe" class="text-[11px]" />
+            </a>
+            <a
+              v-if="project.githubRepo"
+              :href="project.githubRepo"
+              target="_blank"
+              rel="noopener noreferrer"
+              :title="$t('portfolio.view-code')"
+              :aria-label="`${$t('portfolio.view-code')}: ${$t(`portfolio.projects.${project.key}.title`)}`"
+              class="icon-link"
+            >
+              <FontAwesomeIcon :icon="faGithub" class="text-[12px]" />
+            </a>
+
+            <span
+              class="shrink-0 w-7 h-7 grid place-items-center rounded-full ring-1 ring-inset ring-white/10 text-zinc-500 group-hover:bg-yellow group-hover:ring-yellow group-hover:text-[#191923] transition-colors duration-300"
+              aria-hidden="true"
+            >
+              <FontAwesomeIcon :icon="faArrowRight" class="text-[10px] -rotate-45 group-hover:rotate-0 transition-transform duration-300" />
+            </span>
+          </div>
         </div>
       </div>
     </Card>
-  </RouterLink>
+  </article>
 </template>
+
+<style scoped>
+.icon-link {
+  @apply relative z-10 w-7 h-7 grid place-items-center rounded-full text-zinc-500 ring-1 ring-inset ring-white/10 hover:text-white hover:ring-white/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow transition-colors duration-300;
+}
+</style>

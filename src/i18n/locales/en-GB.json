@@ -255,8 +255,7 @@
       "asian-population-association": {
         "title": "APA 6th Conference",
         "position": "Project Manager & Senior Backend Developer",
-        "client": "Central Department of Population Studies, Tribhuvan University",
-        "client-abbr": "CDPS, Tribhuvan University",
+        "client": "Tribhuvan University",
         "location": "Kirtipur, Kathmandu, Nepal",
         "duration": "2024",
         "description": {
@@ -328,7 +327,9 @@
       "previous-project": "Previous project",
       "next-project": "Next project",
       "email-me": "Email me"
-    }
+    },
+    "visit-site": "Visit live site",
+    "view-code": "View code on GitHub"
   },
   "history": {
     "sections-label": "Jump to a section",
