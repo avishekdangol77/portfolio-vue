@@ -20,6 +20,8 @@ interface BlogReference {
 
 export interface Blog {
   id: number,
+  /** Readable address: /blogs/<slug> */
+  slug: string,
   title: string,
   author: string,
   content: Array<string>,

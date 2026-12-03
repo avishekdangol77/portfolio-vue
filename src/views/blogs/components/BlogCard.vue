@@ -19,7 +19,7 @@ const minutes = computed(() => readingMinutes(props.blog))
 
 <template>
   <RouterLink
-    :to="{ name: 'blog', params: { blog: blog.id } }"
+    :to="{ name: 'blog', params: { blog: blog.slug } }"
     class="group block rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow"
     :class="{ 'md:col-span-2': featured }"
   >

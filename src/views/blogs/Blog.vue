@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { useRoute } from 'vue-router'
-import { computed } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+import { computed, watchEffect } from 'vue'
 import { useHead } from '@vueuse/head'
 import { Fancybox } from '@fancyapps/ui'
 import '@fancyapps/ui/dist/fancybox/fancybox.css'
@@ -9,11 +9,24 @@ import blogs from '@/constants/blog/blogs'
 import scrollToElement from '@/lib/scrollToElement'
 import type { Blog } from '@/constants/blog/types'
 import { linkCitations, readingMinutes } from './utils'
+import BlogShare from './components/BlogShare.vue'
 
 const route = useRoute()
-const currentBlog = computed<Blog | undefined>(() => blogs.find(
-  blog => blog.id === Number.parseInt(String(route.params.blog), 10),
-))
+const router = useRouter()
+
+/** Found by its readable slug, or by the old numeric id (/blogs/1) so links shared before still work */
+const currentBlog = computed<Blog | undefined>(() => {
+  const param = String(route.params.blog)
+  return blogs.find(blog => blog.slug === param) ?? blogs.find(blog => String(blog.id) === param)
+})
+
+// Old numeric address: swap it for the readable one, without adding a history entry
+watchEffect(() => {
+  const blog = currentBlog.value
+  if (blog && route.params.blog !== blog.slug) {
+    router.replace({ name: 'blog', params: { blog: blog.slug }, hash: route.hash })
+  }
+})
 
 const getImage = (index: number) => currentBlog.value?.images?.find(image => image.afterIndex === index)
 
@@ -143,6 +156,8 @@ useHead(computed(() => {
           </figure>
         </template>
       </div>
+
+      <BlogShare :title="currentBlog.title" />
 
       <!-- References: numbered, quiet until hovered -->
       <section class="mt-14 pt-8 border-t border-white/[0.06]">

@@ -3,6 +3,7 @@ import EnergyConsumption from '@/assets/blogs/1/energy-consumption.png'
 export default [
   {
     id: 1,
+    slug: 'generative-ai-environmental-impact',
     title: 'Effects of Large Generative Models on the Environment',
     author: 'Avishek Dangol',
     date: 'May 2025',

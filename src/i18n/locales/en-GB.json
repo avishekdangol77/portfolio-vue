@@ -498,6 +498,12 @@
     "references": "References",
     "all-posts": "All posts",
     "open-image": "Open image full screen",
-    "read-post": "Read post"
+    "read-post": "Read post",
+    "share": "Share this post",
+    "copy-link": "Copy link",
+    "link-copied": "Link copied",
+    "share-linkedin": "Share on LinkedIn",
+    "share-x": "Share on X",
+    "share-more": "More ways to share"
   }
 }
