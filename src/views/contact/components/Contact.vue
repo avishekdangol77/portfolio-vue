@@ -28,6 +28,9 @@ const { email: myEmail } = useCopyEmail()
 type Status = 'idle' | 'sending' | 'sent' | 'failed'
 const status = ref<Status>('idle')
 const sentTo = ref('')
+/** Why the last send failed, shown only on the local dev server to help debugging */
+const failReason = ref('')
+const isDev = import.meta.env.DEV
 
 /** Form and validation */
 const {
@@ -56,7 +59,9 @@ const sendMessage = (reCAPTCHA: string): void => {
       status.value = 'sent'
       resetForm()
     })
-    .catch(() => {
+    .catch((error: { status?: number, text?: string }) => {
+      console.error('EmailJS send failed:', error)
+      failReason.value = `EmailJS ${error?.status ?? ''}: ${error?.text ?? String(error)}`
       status.value = 'failed'
     })
     // Each token works once: reset so the next message gets a fresh one
@@ -73,6 +78,8 @@ onVerify(response => sendMessage(response))
 
 /** reCAPTCHA couldn't run (e.g. blocked): show the "email me instead" message rather than spinning forever */
 onError(() => {
+  console.error('reCAPTCHA error')
+  failReason.value = 'reCAPTCHA error'
   if (status.value === 'sending') status.value = 'failed'
 })
 
@@ -185,6 +192,7 @@ const sendAnother = (): void => {
         <p class="text-zinc-300">
           <span class="font-semibold text-red-200">{{ $t('contact.failed') }}</span>
           {{ $t('contact.failed-fallback') }}
+          <span v-if="isDev && failReason" class="block mt-1 font-mono text-[11px] text-red-300">{{ failReason }}</span>
           <a :href="`mailto:${myEmail}`" class="text-yellow underline underline-offset-2">{{ $t('contact.email-me') }}</a>
         </p>
       </div>

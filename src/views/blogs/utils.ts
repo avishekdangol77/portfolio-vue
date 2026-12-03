@@ -12,12 +12,13 @@ export interface Segment {
   reference?: number,
 }
 
-const CITATION = /\([^()]*?\b(\d{4})\)/g
+// The year may carry a letter, e.g. "(IEA, 2025a)", to tell apart sources by the same author in the same year
+const CITATION = /\([^()]*?\b(\d{4}[a-z]?)\)/g
 
 /**
  * Split a paragraph into plain text and citations, linking each citation to its reference
- * by the first name in it and the year. Citations that match no reference, or more than one
- * (e.g. two IEA 2025 sources), stay as plain text.
+ * by the first name in it and the year. Citations that match no reference, or more than one,
+ * stay as plain text.
  */
 export const linkCitations = (paragraph: string, blog: Blog): Segment[] => {
   const segments: Segment[] = []
