@@ -14,10 +14,12 @@ import ContactValidation from './validations'
 
 useRecaptchaProvider()
 const {
-  root, execute, reset, onVerify, onError,
+  root, execute, reset, onVerify, onError, onExpired,
 } = useChallengeV2({
   options: {
     size: 'invisible',
+    // Show Google's "protected by reCAPTCHA" badge inside the form (next to Send), not floating over the page
+    badge: 'inline',
   },
 })
 
@@ -74,6 +76,12 @@ onError(() => {
   if (status.value === 'sending') status.value = 'failed'
 })
 
+/** The challenge timed out before it was solved: let the visitor try again */
+onExpired(() => {
+  if (status.value === 'sending') status.value = 'failed'
+  reset()
+})
+
 const sendAnother = (): void => {
   status.value = 'idle'
 }
@@ -104,8 +112,9 @@ const sendAnother = (): void => {
       </button>
     </div>
 
+    <!-- v-show, not v-else: the reCAPTCHA widget lives in the form and must stay mounted -->
     <form
-      v-else
+      v-show="status !== 'sent'"
       class="flex-1 flex flex-col"
       novalidate
       @submit="onSubmit"
@@ -181,17 +190,8 @@ const sendAnother = (): void => {
       </div>
 
       <div class="mt-5 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-4">
-        <!-- Required when the reCAPTCHA badge is hidden -->
-        <p class="text-[11px] leading-[1.6] text-zinc-600">
-          <i18n-t keypath="contact.recaptcha" tag="span">
-            <template #privacy>
-              <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:text-zinc-400">{{ $t('contact.privacy') }}</a>
-            </template>
-            <template #terms>
-              <a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:text-zinc-400">{{ $t('contact.terms') }}</a>
-            </template>
-          </i18n-t>
-        </p>
+        <!-- Google's reCAPTCHA badge, rendered here (inline) -->
+        <div ref="root" class="recaptcha-slot" />
 
         <button
           type="submit"
@@ -204,8 +204,6 @@ const sendAnother = (): void => {
         </button>
       </div>
     </form>
-
-    <div ref="root" />
   </div>
 </template>
 
@@ -232,12 +230,5 @@ const sendAnother = (): void => {
 
 .field-error {
   @apply mt-1.5 text-[11.5px] text-red-300;
-}
-</style>
-
-<style>
-/* The reCAPTCHA notice is shown under the form instead (allowed by Google's terms) */
-.grecaptcha-badge {
-  visibility: hidden;
 }
 </style>
