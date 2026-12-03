@@ -206,7 +206,7 @@ onUnmounted(() => {
         class="relative flex shadow-xl rounded-md justify-between h-[96vh] w-[100vw] md:w-[97.5vw] overflow-hidden dark-background md:m-4"
       >
         <!-- Header / Left side starts -->
-         <div v-if="layout.isMobile ">
+        <div v-if="layout.isMobile ">
           <SheetContent
             v-if="currentSidebar === 'left'"
             side="left"
@@ -214,7 +214,7 @@ onUnmounted(() => {
           >
             <Header class="w-full h-screen" />
           </SheetContent>
-         </div>
+        </div>
 
         <Header v-else class="min-w-[290px] max-w-[290px]" />
         <!-- Header / Left side ends -->

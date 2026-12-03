@@ -59,35 +59,35 @@ const skinCancerDetection: ProjectSnapshot = {
     },
     {
       src: scdAttentionMap,
-      caption: 'Attention map showing areas of focus'
+      caption: 'Attention map showing areas of focus',
     },
     {
       src: scdGradCamSHAP,
-      caption: 'Grad-CAM and SHAP visualisation'
+      caption: 'Grad-CAM and SHAP visualisation',
     },
     {
       src: scdInfluenceFunctions,
-      caption: 'Influence Functions for model interpretability'
+      caption: 'Influence Functions for model interpretability',
     },
     {
       src: scdLLMReport,
-      caption: 'LLM Report - Interpretation of Explainability AI (XAI) in natural language'
+      caption: 'LLM Report - Interpretation of Explainability AI (XAI) in natural language',
     },
     {
       src: scdTrainTestAcc,
-      caption: 'Train-Test Accuracy of the model over the epochs'
+      caption: 'Train-Test Accuracy of the model over the epochs',
     },
     {
       src: scdAccuracy,
-      caption: 'Training, Validation and Testing accuracy of the model'
+      caption: 'Training, Validation and Testing accuracy of the model',
     },
     {
       src: scdConfusionMatrix,
-      caption: 'Confusion Matrix of the model'
+      caption: 'Confusion Matrix of the model',
     },
     {
       src: scdROCAUC,
-      caption: 'ROC AUC Score comparison of various models'
+      caption: 'ROC AUC Score comparison of various models',
     },
   ],
 }

@@ -22,7 +22,7 @@ const projects: Array<Project> = [
       'grad-cam',
       'shap',
       'influence-functions',
-      'llm-interpretation'
+      'llm-interpretation',
     ],
     isClient: false,
     field: 'ml',
@@ -54,7 +54,7 @@ const projects: Array<Project> = [
     ],
     url: 'https://workzone1.com',
     isClient: true,
-    field: 'web'
+    field: 'web',
   },
   {
     id: 3,
@@ -76,11 +76,11 @@ const projects: Array<Project> = [
       'chat',
       'advanced-reporting',
       'data-visualisation',
-      'user-management'
+      'user-management',
     ],
     url: 'https://globalenglishcampus.com',
     isClient: true,
-    field: 'web'
+    field: 'web',
   },
 
   {
@@ -106,7 +106,7 @@ const projects: Array<Project> = [
     ],
     url: 'https://datablockai.com',
     isClient: true,
-    field: 'web'
+    field: 'web',
   },
   {
     id: 1,
@@ -137,7 +137,7 @@ const projects: Array<Project> = [
     ],
     // url: 'https://apa-cdpstu.org', (site no longer live)
     isClient: true,
-    field: 'web'
+    field: 'web',
   },
 ]
 

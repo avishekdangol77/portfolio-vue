@@ -62,41 +62,41 @@ const filterNetwork = (filter: string|null) => {
     >
       {{ $t('home.networks.title') }}
     </h4>
-      <!-- Filters start -->
-      <div class="filters mb-4">
-        <span
-          v-for="filter, index of NETWORKS_FILTER"
-          :key="index"
-        >
-          <Badge
-            v-if="NETWORKS.some((network: Network) => network.tags.includes(filter.value || ''))"
-            class="english mr-2 mb-2 md:mb-0 cursor-pointer hover:text-[#2C2C39] transition ease-in-out duration-300"
-            :class="selectedFilter === filter.value
-              ? 'bg-yellow text-[#2C2C39] hover:bg-yellow'
-              : 'hover:bg-[#ffd966]'"
-            @click="filterNetwork(filter.value)"
-          >
-            {{ filter.title }}
-          </Badge>
-        </span>
-      </div>
-      <!-- Filters end -->
-
-      <!-- Network carousel starts -->
-      <Carousel
-        :opts="{
-          align: 'start',
-        }"
+    <!-- Filters start -->
+    <div class="filters mb-4">
+      <span
+        v-for="filter, index of NETWORKS_FILTER"
+        :key="index"
       >
-        <CarouselContent>
-          <CarouselItem
-            v-for="network of filteredNetworks"
-            :key="network.id"
-            :class="{
-              'basis-1/3': !layout.isMobile,
-            }"
-            class="network"
-          >
+        <Badge
+          v-if="NETWORKS.some((network: Network) => network.tags.includes(filter.value || ''))"
+          class="english mr-2 mb-2 md:mb-0 cursor-pointer hover:text-[#2C2C39] transition ease-in-out duration-300"
+          :class="selectedFilter === filter.value
+            ? 'bg-yellow text-[#2C2C39] hover:bg-yellow'
+            : 'hover:bg-[#ffd966]'"
+          @click="filterNetwork(filter.value)"
+        >
+          {{ filter.title }}
+        </Badge>
+      </span>
+    </div>
+    <!-- Filters end -->
+
+    <!-- Network carousel starts -->
+    <Carousel
+      :opts="{
+        align: 'start',
+      }"
+    >
+      <CarouselContent>
+        <CarouselItem
+          v-for="network of filteredNetworks"
+          :key="network.id"
+          :class="{
+            'basis-1/3': !layout.isMobile,
+          }"
+          class="network"
+        >
           <Card :data-locale="layout.locale" class="grid select-none m-0">
             <!-- Header starts -->
             <CardHeader class="p-5">

@@ -1,7 +1,8 @@
 import gsap from 'gsap'
 
 export const onEnterSlideUpAnimation = (classname: string): void => {
-  gsap.fromTo(`.${classname}`,
+  gsap.fromTo(
+    `.${classname}`,
     {
       y: 120,
       opacity: 0,
@@ -12,7 +13,8 @@ export const onEnterSlideUpAnimation = (classname: string): void => {
       duration: 1,
       ease: 'power2.inOut',
       stagger: 0.15,
-    })
+    },
+  )
 }
 
 // Transition Group Animations
