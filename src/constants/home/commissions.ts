@@ -5,6 +5,8 @@ import apa from '@/assets/images/commissions/apa.png'
 import dbai from '@/assets/images/commissions/dbai.png'
 import dbros from '@/assets/images/commissions/dbros.png'
 import grw from '@/assets/images/commissions/grw.jpg'
+import liveDigital from '@/assets/images/commissions/live-digital.jpeg'
+import tu from '@/assets/images/commissions/tu.png'
 import type { Commission } from './types'
 
 const commissions: Array<Commission> = [
@@ -13,6 +15,12 @@ const commissions: Array<Commission> = [
     name: 'DataBlock AI',
     logo: dbai,
     url: 'https://datablockai.com',
+  },
+  {
+    id: 8,
+    name: 'Live Digital',
+    logo: liveDigital,
+    url: 'https://live-digital.co.uk',
   },
   {
     id: 1,
@@ -30,6 +38,12 @@ const commissions: Array<Commission> = [
     id: 3,
     name: 'Asian Population Association',
     logo: apa,
+  },
+  {
+    id: 9,
+    name: 'Tribhuvan University',
+    logo: tu,
+    url: 'https://tu.edu.np',
   },
   {
     id: 6,

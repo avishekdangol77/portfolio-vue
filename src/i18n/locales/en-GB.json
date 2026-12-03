@@ -1,6 +1,5 @@
 {
   "actions": {
-    "explore-now": "EXPLORE NOW",
     "enquire-more": "Enquire more",
     "read-more": "Read more",
     "recommendation": "Recommendation",
@@ -75,7 +74,9 @@
       "design-graphics": "design graphics.",
       "tagline": "MSc Artificial Intelligence",
       "fine-tune-models": "fine-tune vision models.",
-      "read-paper": "Read the paper"
+      "read-paper": "Read the paper",
+      "view-work": "View my work",
+      "get-in-touch": "Get in touch"
     },
     "services": {
       "title": "What I do",
@@ -189,12 +190,12 @@
         "workshop": "Workshop"
       }
     },
-    "previous-commissions": {
-      "title": "Previous Commissions"
-    },
     "selected-work": {
       "title": "Selected work",
       "view-all": "View all projects"
+    },
+    "worked-with": {
+      "title": "Worked with"
     }
   },
   "portfolio": {

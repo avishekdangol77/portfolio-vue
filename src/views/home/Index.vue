@@ -4,21 +4,26 @@ import Services from '@/views/home/components/Services.vue'
 // import Networks from '@/views/home/components/Networks.vue'
 import Recommendations from '@/views/home/components/Recommendations.vue'
 import Workshops from '@/views/home/components/Workshops.vue'
-import PreviousCommissions from '@/views/home/components/PreviousCommissions.vue'
+import WorkedWith from '@/views/home/components/WorkedWith.vue'
 import Banner from './components/Banner.vue'
 import SelectedWork from './components/SelectedWork.vue'
 
+const TITLE = 'Avishek Dangol - Machine Learning Engineer & Full Stack Developer'
+const DESCRIPTION = 'Machine learning engineer in London building explainable AI (computer vision and LLMs), and the full-stack web apps that ship it. MSc Artificial Intelligence, UWE Bristol.'
+
 useHead({
-  title: 'Avishek Dangol - Full Stack Developer & ML Engineer',
+  title: TITLE,
   meta: [
-    { name: 'description', content: 'Looking to build a professional website? It could be your personal portfolio or an ecommerce website or anything to get you to your prospective clients; I can develop just the perfect website for you.' },
-    { property: 'og:title', content: 'Avishek Dangol - Full Stack Developer & ML Engineer' },
-    { property: 'og:description', content: 'Looking to build a professional website? It could be your personal portfolio or an ecommerce website or anything to get you to your prospective clients; I can develop just the perfect website for you.' },
+    { name: 'description', content: DESCRIPTION },
+    { property: 'og:title', content: TITLE },
+    { property: 'og:description', content: DESCRIPTION },
     { property: 'og:type', content: 'website' },
-    { property: 'og:url', content: 'https://avishekdangol.com.np' },
+    { property: 'og:url', content: 'https://avishekdangol.com.np/' },
+    { property: 'og:image', content: 'https://avishekdangol.com.np/og-image.jpg' },
     { name: 'twitter:card', content: 'summary_large_image' },
-    { name: 'twitter:title', content: 'Avishek Dangol - Full Stack Developer & ML Engineer' },
-    { name: 'twitter:description', content: 'Professional web development and machine learning services.' },
+    { name: 'twitter:title', content: TITLE },
+    { name: 'twitter:description', content: DESCRIPTION },
+    { name: 'twitter:image', content: 'https://avishekdangol.com.np/og-image.jpg' },
   ],
 })
 </script>
@@ -31,12 +36,14 @@ useHead({
           <Banner />
         </div>
         <SelectedWork />
+        <!-- Quick credibility right after the work: who it was for -->
+        <WorkedWith />
         <Services />
-        <Workshops />
+        <!-- What people say comes before courses and workshops: it persuades more -->
         <Recommendations />
+        <Workshops />
         <!-- My Network hidden for now: it adds little for visitors -->
         <!-- <Networks /> -->
-        <PreviousCommissions />
 
         <slot name="footer" />
       </div>

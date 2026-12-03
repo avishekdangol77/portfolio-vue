@@ -74,10 +74,19 @@ onBeforeUnmount(() => {
       <RouterLink :to="{ name: 'portfolio' }">
         <Button
           :data-locale="layout.locale"
-          class="bg-yellow explore-btn tracking-widest text-black rounded-none py-[1.4rem] px-8 border border-yellow hover:text-white hover:bg-transparent"
+          class="bg-yellow explore-btn min-w-[190px] tracking-widest uppercase text-black rounded-none py-[1.4rem] px-8 border border-yellow hover:text-white hover:bg-transparent"
         >
-          {{ $t('actions.explore-now') }}
+          {{ $t('home.banner.view-work') }}
           <FontAwesomeIcon :icon="faArrowRight" class="ml-2" />
+        </Button>
+      </RouterLink>
+
+      <RouterLink :to="{ name: 'contact' }">
+        <Button
+          :data-locale="layout.locale"
+          class="explore-btn min-w-[190px] tracking-widest uppercase rounded-none py-[1.4rem] px-8 bg-transparent text-white border border-white/25 hover:border-yellow hover:text-yellow hover:bg-transparent"
+        >
+          {{ $t('home.banner.get-in-touch') }}
         </Button>
       </RouterLink>
 
