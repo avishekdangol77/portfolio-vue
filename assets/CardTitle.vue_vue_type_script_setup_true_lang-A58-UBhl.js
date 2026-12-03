@@ -1,1 +1,0 @@
-import{d as n,a as o,A as t,b as r,K as l,L as c,q as p}from"./index-YQXyVoAm.js";const d=n({__name:"CardTitle",props:{class:{type:[Boolean,null,String,Object,Array]}},setup(e){const s=e;return(a,i)=>(p(),o("h3",{class:t(r(l)("text-[14px] font-semibold leading-none",s.class))},[c(a.$slots,"default")],2))}});export{d as _};

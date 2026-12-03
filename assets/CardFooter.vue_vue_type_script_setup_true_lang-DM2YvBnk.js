@@ -1,1 +1,0 @@
-import{d as r,a as t,A as n,b as o,K as l,L as c,q as p}from"./index-YQXyVoAm.js";const d=r({__name:"CardFooter",props:{class:{type:[Boolean,null,String,Object,Array]}},setup(e){const s=e;return(a,m)=>(p(),t("div",{class:n(o(l)("flex items-center p-6 pt-0",s.class))},[c(a.$slots,"default")],2))}});export{d as _};
