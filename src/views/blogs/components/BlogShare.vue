@@ -36,7 +36,7 @@ onBeforeUnmount(() => clearTimeout(copiedTimer))
 </script>
 
 <template>
-  <div class="mt-12 flex flex-wrap items-center gap-x-4 gap-y-3">
+  <div class="flex flex-wrap items-center gap-x-4 gap-y-3">
     <p class="text-[10.5px] font-semibold uppercase tracking-[0.16em] text-zinc-500">
       {{ $t('blogs.share') }}
     </p>

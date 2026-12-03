@@ -94,9 +94,11 @@ useHead(computed(() => {
           <span class="mx-1.5 text-zinc-600">·</span>
           {{ $t('blogs.reading-time', { minutes }) }}
         </p>
-        <h1 class="english-font-only mt-3 text-[26px] md:text-[34px] font-semibold leading-[1.2] text-white text-balance">
+        <h1 class="english-font-only mt-3 text-[26px] md:text-[34px] font-semibold leading-[1.2] text-white">
           {{ currentBlog.title }}
         </h1>
+
+        <BlogShare :title="currentBlog.title" class="mt-6" />
       </header>
 
       <!-- Body -->
@@ -156,8 +158,6 @@ useHead(computed(() => {
           </figure>
         </template>
       </div>
-
-      <BlogShare :title="currentBlog.title" />
 
       <!-- References: numbered, quiet until hovered -->
       <section class="mt-14 pt-8 border-t border-white/[0.06]">
