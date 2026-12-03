@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
 import {
   faCheck, faClock, faDownload, faEnvelope, faLocationDot,
@@ -9,32 +8,12 @@ import profilePhoto from '@/assets/images/local/profile.png'
 import CV from '@/assets/files/CV - Avishek Dangol.pdf'
 import useLayoutStore from '@/stores/layout'
 import useCopyEmail from '@/composables/useCopyEmail'
+import useLondonTime from '@/composables/useLondonTime'
 
 const layout = useLayoutStore()
 
 /** Live London time (with GMT/BST), so visitors know the time zone */
-const londonTime = ref('')
-const londonZone = ref('')
-const timeFormatter = new Intl.DateTimeFormat('en-GB', {
-  hour: '2-digit',
-  minute: '2-digit',
-  timeZone: 'Europe/London',
-})
-const updateTime = () => {
-  const now = new Date()
-  londonTime.value = timeFormatter.format(now)
-  // Browsers render the zone as "GMT+0"/"GMT+1"; show the familiar UK names instead
-  const londonHour = Number(new Intl.DateTimeFormat('en-GB', { hour: 'numeric', hourCycle: 'h23', timeZone: 'Europe/London' }).format(now))
-  londonZone.value = londonHour === now.getUTCHours() ? 'GMT' : 'BST'
-}
-let clockTimer: ReturnType<typeof setInterval> | undefined
-onMounted(() => {
-  updateTime()
-  clockTimer = setInterval(updateTime, 30_000)
-})
-onBeforeUnmount(() => {
-  clearInterval(clockTimer)
-})
+const { time: londonTime, zone: londonZone } = useLondonTime()
 
 /** Copy email: the button itself confirms with "Copied ✓" for a moment */
 const { email, copied, copyEmail } = useCopyEmail()

@@ -1,197 +1,243 @@
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
-import { Card, CardContent, CardFooter } from '@/components/ui/card'
-import { Input } from '@/components/ui/input'
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
-import { faUser, faEnvelope, faMessage } from '@fortawesome/free-solid-svg-icons'
-import { Textarea } from '@/components/ui/textarea'
-import { Button } from '@/components/ui/button'
-import { Spinner } from '@/components/ui/spinner'
-import useLayout from '@/stores/layout'
+import {
+  faArrowRotateLeft, faCircleCheck, faCircleExclamation, faPaperPlane,
+} from '@fortawesome/free-solid-svg-icons'
 import emailjs from 'emailjs-com'
 import { useRecaptchaProvider, useChallengeV2 } from 'vue-recaptcha/head'
 import { useForm } from 'vee-validate'
-import { useToast } from '@/components/ui/toast/use-toast'
+
+import { Spinner } from '@/components/ui/spinner'
+import useCopyEmail from '@/composables/useCopyEmail'
 import ContactValidation from './validations'
 
 useRecaptchaProvider()
-const { root, execute, onVerify } = useChallengeV2({
+const {
+  root, execute, reset, onVerify, onError,
+} = useChallengeV2({
   options: {
     size: 'invisible',
   },
 })
 
-const layout = useLayout()
-const { toast } = useToast()
-const isProcessing = ref(false)
+const { email: myEmail } = useCopyEmail()
 
-/** Form Validation */
+type Status = 'idle' | 'sending' | 'sent' | 'failed'
+const status = ref<Status>('idle')
+const sentTo = ref('')
+
+/** Form and validation */
 const {
-  values, errors, handleSubmit, handleReset, defineField,
-} = useForm({
+  values, errors, handleSubmit, resetForm, defineField,
+} = useForm<{ name: string, email: string, message: string }>({
   validationSchema: ContactValidation,
 })
 
-const [name, nameAttr] = defineField('name')
-const [email, emailAttr] = defineField('email')
-const [message, messageAttr] = defineField('message')
+/**
+ * Check a field when the visitor leaves it, not while they're still typing.
+ * Once it shows an error, re-check on every keystroke so the error clears as soon as it's fixed.
+ */
+const lazyThenEager = (state: { errors: string[] }) => ({ validateOnModelUpdate: state.errors.length > 0 })
+const [name, nameAttrs] = defineField('name', lazyThenEager)
+const [email, emailAttrs] = defineField('email', lazyThenEager)
+const [message, messageAttrs] = defineField('message', lazyThenEager)
 
-/** Sending Message */
-const sendMessage = reCAPTCHA => {
+const sendMessage = (reCAPTCHA: string): void => {
   const serviceId = import.meta.env.VITE_APP_EMAIL_SERVICE_ID
   const templateId = import.meta.env.VITE_APP_EMAIL_TEMPLATE_ID
   const userId = import.meta.env.VITE_APP_EMAIL_USER_ID
 
-  const params = {
-    ...values,
-    'g-recaptcha-response': reCAPTCHA,
-  }
-
-  emailjs.send(serviceId, templateId, params, userId)
+  emailjs.send(serviceId, templateId, { ...values, 'g-recaptcha-response': reCAPTCHA }, userId)
     .then(() => {
-      toast({
-        title: 'Message sent successfully!',
-        isMessage: true,
-      })
-      handleReset()
+      sentTo.value = values.name?.trim() ?? ''
+      status.value = 'sent'
+      resetForm()
     })
     .catch(() => {
-      toast({
-        title: 'Uh oh! Something went wrong!',
-        variant: 'destructive',
-      })
+      status.value = 'failed'
     })
-    .finally(() => {
-      isProcessing.value = false
-    })
+    // Each token works once: reset so the next message gets a fresh one
+    .finally(() => reset())
 }
 
 const onSubmit = handleSubmit(() => {
-  isProcessing.value = true
+  if (status.value === 'sending') return
+  status.value = 'sending'
   execute()
 })
 
-onVerify(response => {
-  sendMessage(response)
+onVerify(response => sendMessage(response))
+
+/** reCAPTCHA couldn't run (e.g. blocked): show the "email me instead" message rather than spinning forever */
+onError(() => {
+  if (status.value === 'sending') status.value = 'failed'
 })
 
+const sendAnother = (): void => {
+  status.value = 'idle'
+}
 </script>
 
 <template>
-  <section>
-    <h4
-      :data-locale="layout.locale"
-      class="heading text-[17px] text-white font-semibold my-5 text-center md:text-left"
+  <div class="english h-full flex flex-col p-7 md:p-8">
+    <!-- Sent: a thank-you in place of the form -->
+    <div
+      v-if="status === 'sent'"
+      class="h-full min-h-[320px] flex flex-col items-center justify-center text-center"
+      role="status"
     >
-      {{ $t('contact.get-in-touch') }}
-    </h4>
+      <span class="w-14 h-14 grid place-items-center rounded-full bg-emerald-400/10 text-emerald-300">
+        <FontAwesomeIcon :icon="faCircleCheck" class="text-[24px]" />
+      </span>
+      <h5 class="mt-5 text-[18px] font-semibold text-white">{{ $t('contact.sent-title') }}</h5>
+      <p class="mt-2 max-w-[340px] text-[13.5px] leading-[1.7] text-zinc-400">
+        {{ $t('contact.sent-body', { name: sentTo }) }}
+      </p>
+      <button
+        type="button"
+        class="mt-6 inline-flex items-center gap-2 text-[12.5px] font-semibold text-zinc-300 hover:text-yellow transition-colors duration-300"
+        @click="sendAnother"
+      >
+        <FontAwesomeIcon :icon="faArrowRotateLeft" class="text-[11px]" />
+        {{ $t('contact.send-another') }}
+      </button>
+    </div>
 
-    <!-- Contact form starts -->
-    <Card class="card-background py-3 md:p-3">
-      <CardContent class="english p-4 md:p-6">
-        <!-- Name starts -->
-        <div class="mb-4">
-          <div class="flex input-box">
-            <div class="py-3 px-4 dark-background centralise input-icon">
-              <FontAwesomeIcon
-                class="icon w-[20px]"
-                :class="{ 'text-red-500': errors.name }"
-                :icon="faUser"
-              />
-            </div>
-            <Input
-              v-model="name"
-              v-bind="nameAttr"
-              class="h-[50px]"
-              :class="{ 'border border-red-500': errors.name }"
-              type="text"
-              placeholder="Name"
-            />
-          </div>
-          <small class="text-red-400 ml-14">{{ errors.name }}</small>
-        </div>
-        <!-- Name ends -->
-
-        <!-- Email starts -->
-        <div class="mb-4">
-          <div class="flex input-box">
-            <div class="py-3 px-4 dark-background centralise input-icon">
-              <FontAwesomeIcon
-                class="icon w-[20px]"
-                :class="{ 'text-red-500': errors.email }"
-                :icon="faEnvelope"
-              />
-            </div>
-            <Input
-              v-model="email"
-              v-bind="emailAttr"
-              class="h-[50px]"
-              :class="{ 'border border-red-500': errors.email }"
-              type="text"
-              placeholder="Email"
-            />
-          </div>
-          <small class="text-red-400 ml-14">{{ errors.email }}</small>
-        </div>
-        <!-- Email ends -->
-
-        <!-- Message starts -->
-        <div class="mb-4">
-          <div class="flex input-box">
-            <div class="py-3 px-4 dark-background input-icon">
-              <FontAwesomeIcon
-                class="icon w-[20px]"
-                :class="{ 'text-red-500': errors.message }"
-                :icon="faMessage"
-              />
-            </div>
-            <Textarea
-              v-model="message"
-              v-bind="messageAttr"
-              :class="{ 'border border-red-500': errors.message }"
-              rows="6"
-              placeholder="Message"
-            />
-          </div>
-          <small class="text-red-400 ml-14">{{ errors.message }}</small>
-        </div>
-        <!-- Message ends -->
-      </CardContent>
-
-      <CardFooter class="flex justify-end">
-          <Button
-            :data-locale="layout.locale"
-            class="explore-btn mt-6 text-[11px] font-semibold rounded-none py-[1.4rem] px-10 border-yellow hover:text-white hover:bg-transparent"
-            :class="[
-              layout.locale === 'np' ? '' : 'tracking-widest',
-              isProcessing ? 'bg-transparent text-white' : 'bg-yellow text-black'
-            ]"
-            @click="onSubmit"
+    <form
+      v-else
+      class="flex-1 flex flex-col"
+      novalidate
+      @submit="onSubmit"
+    >
+      <div class="flex-1 grid sm:grid-cols-2 lg:grid-rows-[auto_minmax(0,1fr)] gap-x-4 gap-y-4">
+        <!-- Name -->
+        <div>
+          <label for="contact-name" class="field-label">{{ $t('contact.fields.name') }}</label>
+          <input
+            id="contact-name"
+            v-model="name"
+            v-bind="nameAttrs"
+            type="text"
+            autocomplete="name"
+            class="field"
+            :class="{ 'has-error': errors.name }"
+            :placeholder="$t('contact.placeholders.name')"
+            :aria-invalid="Boolean(errors.name)"
+            :aria-describedby="errors.name ? 'contact-name-error' : undefined"
           >
-            <Spinner v-if="isProcessing" />
-            <span class="ml-2">{{ $t('actions.send-message') }}</span>
-          </Button>
-      </CardFooter>
-    </Card>
-    <!-- Contact form ends -->
+          <p v-if="errors.name" id="contact-name-error" class="field-error">{{ errors.name }}</p>
+        </div>
+
+        <!-- Email -->
+        <div>
+          <label for="contact-email" class="field-label">{{ $t('contact.fields.email') }}</label>
+          <input
+            id="contact-email"
+            v-model="email"
+            v-bind="emailAttrs"
+            type="email"
+            inputmode="email"
+            autocomplete="email"
+            class="field"
+            :class="{ 'has-error': errors.email }"
+            :placeholder="$t('contact.placeholders.email')"
+            :aria-invalid="Boolean(errors.email)"
+            :aria-describedby="errors.email ? 'contact-email-error' : undefined"
+          >
+          <p v-if="errors.email" id="contact-email-error" class="field-error">{{ errors.email }}</p>
+        </div>
+
+        <!-- Message -->
+        <div class="sm:col-span-2 flex flex-col">
+          <label for="contact-message" class="field-label">{{ $t('contact.fields.message') }}</label>
+          <textarea
+            id="contact-message"
+            v-model="message"
+            v-bind="messageAttrs"
+            rows="5"
+            class="field flex-1 resize-y lg:resize-none min-h-[110px]"
+            :class="{ 'has-error': errors.message }"
+            :placeholder="$t('contact.placeholders.message')"
+            :aria-invalid="Boolean(errors.message)"
+            :aria-describedby="errors.message ? 'contact-message-error' : undefined"
+          />
+          <p v-if="errors.message" id="contact-message-error" class="field-error">{{ errors.message }}</p>
+        </div>
+      </div>
+
+      <!-- Sending failed: offer email instead -->
+      <div
+        v-if="status === 'failed'"
+        class="mt-5 flex items-start gap-3 p-3.5 rounded-lg bg-red-500/[0.07] ring-1 ring-inset ring-red-400/20 text-[12.5px] leading-[1.6]"
+        role="alert"
+      >
+        <FontAwesomeIcon :icon="faCircleExclamation" class="mt-0.5 text-red-300" />
+        <p class="text-zinc-300">
+          <span class="font-semibold text-red-200">{{ $t('contact.failed') }}</span>
+          {{ $t('contact.failed-fallback') }}
+          <a :href="`mailto:${myEmail}`" class="text-yellow underline underline-offset-2">{{ $t('contact.email-me') }}</a>
+        </p>
+      </div>
+
+      <div class="mt-5 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-4">
+        <!-- Required when the reCAPTCHA badge is hidden -->
+        <p class="text-[11px] leading-[1.6] text-zinc-600">
+          <i18n-t keypath="contact.recaptcha" tag="span">
+            <template #privacy>
+              <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:text-zinc-400">{{ $t('contact.privacy') }}</a>
+            </template>
+            <template #terms>
+              <a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:text-zinc-400">{{ $t('contact.terms') }}</a>
+            </template>
+          </i18n-t>
+        </p>
+
+        <button
+          type="submit"
+          class="shrink-0 inline-flex items-center justify-center gap-2 h-11 px-6 rounded-full bg-yellow text-[#191923] text-[13px] font-semibold hover:bg-yellow/90 disabled:opacity-60 disabled:cursor-wait transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow focus-visible:ring-offset-2 focus-visible:ring-offset-[#2C2C39]"
+          :disabled="status === 'sending'"
+        >
+          <Spinner v-if="status === 'sending'" />
+          <FontAwesomeIcon v-else :icon="faPaperPlane" class="text-[12px]" />
+          {{ status === 'sending' ? $t('contact.sending') : $t('contact.send') }}
+        </button>
+      </div>
+    </form>
+
     <div ref="root" />
-  </section>
+  </div>
 </template>
 
 <style lang="scss" scoped>
-.input-icon {
-  transition: all 0.5s ease;
+.field-label {
+  @apply block mb-1.5 text-[12px] font-medium text-zinc-300;
 }
-.input-box:focus-within {
-  .input-icon {
-    background-color: var(--yellow);
-    .icon {
-      color: #333;
-    }
+
+.field {
+  @apply block w-full px-3.5 py-2.5 rounded-lg bg-[#20202A] text-[13.5px] text-white ring-1 ring-inset ring-white/[0.08] placeholder:text-zinc-600 transition-shadow duration-300;
+
+  &:hover {
+    @apply ring-white/[0.15];
+  }
+
+  &:focus {
+    @apply outline-none ring-2 ring-yellow/70;
+  }
+
+  &.has-error {
+    @apply ring-red-400/60;
   }
 }
-textarea::placeholder,
-input::placeholder {
-  font-size: 12px;
+
+.field-error {
+  @apply mt-1.5 text-[11.5px] text-red-300;
+}
+</style>
+
+<style>
+/* The reCAPTCHA notice is shown under the form instead (allowed by Google's terms) */
+.grecaptcha-badge {
+  visibility: hidden;
 }
 </style>

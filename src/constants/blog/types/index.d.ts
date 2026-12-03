@@ -1,13 +1,3 @@
-export interface Blog {
-  id: number,
-  title: string,
-  author: string,
-  content: Array<string>,
-  date: string,
-  images: Array<BlogImage>,
-  references: Array<BlogReference>,
-}
-
 interface BlogImage {
   afterIndex: number,
   src: string,
@@ -15,9 +5,29 @@ interface BlogImage {
   caption?: string,
 }
 
+interface BlogHighlight {
+  value: string,
+  label: string,
+  source?: string,
+}
+
 interface BlogReference {
   author: string,
   title: string,
   details?: string,
   link: string,
+}
+
+export interface Blog {
+  id: number,
+  title: string,
+  author: string,
+  content: Array<string>,
+  date: string,
+  images: Array<BlogImage>,
+  highlights?: {
+    afterIndex: number, // After which paragraph the row is shown
+    items: Array<BlogHighlight>,
+  },
+  references: Array<BlogReference>,
 }

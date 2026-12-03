@@ -455,7 +455,50 @@
     "projects-label": "Projects"
   },
   "contact": {
-    "title": "Contact Information",
-    "get-in-touch": "Get in touch"
+    "get-in-touch": "Get in touch",
+    "intro": "Have a project, a role or a question? Send me a message and tell me a little about it.",
+    "email-me": "Email me",
+    "elsewhere": "Elsewhere",
+    "fields": {
+      "name": "Name",
+      "email": "Email",
+      "message": "Message"
+    },
+    "placeholders": {
+      "name": "Your name",
+      "email": "you{'@'}example.com",
+      "message": "Tell me a little about what you have in mind"
+    },
+    "errors": {
+      "name": "Please enter your name",
+      "email-required": "Please enter your email",
+      "email-invalid": "That email doesn't look right",
+      "message": "Please write a message"
+    },
+    "send": "Send message",
+    "sending": "Sending…",
+    "sent-title": "Message sent",
+    "sent-body": "Thanks for getting in touch, {name}. Your message is on its way.",
+    "send-another": "Send another message",
+    "failed": "Your message couldn't be sent.",
+    "failed-fallback": "Please try again, or email me directly.",
+    "recaptcha": "Protected by reCAPTCHA. Google {privacy} and {terms} apply.",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Service",
+    "email-directly": "Or email me directly",
+    "availability": "Available for work",
+    "availability-detail": "Open to machine learning and full-stack roles, as well as freelance projects.",
+    "reply-time": "I usually reply within 2 days",
+    "what-people-say": "What people say",
+    "read-letter-from": "Read the full letter from {name}"
+  },
+  "blogs": {
+    "title": "Blogs",
+    "reading-time": "{minutes} min read",
+    "in-numbers": "In numbers",
+    "references": "References",
+    "all-posts": "All posts",
+    "open-image": "Open image full screen",
+    "read-post": "Read post"
   }
 }
