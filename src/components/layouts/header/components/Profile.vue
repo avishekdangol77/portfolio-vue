@@ -9,6 +9,7 @@ import CV from '@/assets/files/CV - Avishek Dangol.pdf'
 import useLayoutStore from '@/stores/layout'
 import useCopyEmail from '@/composables/useCopyEmail'
 import useLondonTime from '@/composables/useLondonTime'
+import { SimpleTooltip } from '@/components/ui/tooltip'
 
 const layout = useLayoutStore()
 
@@ -56,11 +57,13 @@ const { email, copied, copyEmail } = useCopyEmail()
         <FontAwesomeIcon :icon="faLocationDot" class="english mr-1.5 text-yellow/80" />
         {{ $t('profile.city') }}
       </h6>
-      <span v-if="londonTime" class="english shrink-0 text-[11.5px]" :title="$t('sidebar.local-time')">
-        <FontAwesomeIcon :icon="faClock" class="mr-1 text-zinc-500" />
-        <span class="text-white tabular-nums">{{ londonTime }}</span>
-        <span class="text-zinc-500 ml-1">{{ londonZone }}</span>
-      </span>
+      <SimpleTooltip v-if="londonTime" :content="$t('sidebar.local-time')">
+        <span class="english shrink-0 text-[11.5px]">
+          <FontAwesomeIcon :icon="faClock" class="mr-1 text-zinc-500" />
+          <span class="text-white tabular-nums">{{ londonTime }}</span>
+          <span class="text-zinc-500 ml-1">{{ londonZone }}</span>
+        </span>
+      </SimpleTooltip>
     </div>
 
     <!-- Actions -->
@@ -77,28 +80,29 @@ const { email, copied, copyEmail } = useCopyEmail()
         <span v-else>{{ $t('profile.download-cv') }}</span>
       </a>
 
-      <button
-        type="button"
-        class="sidebar-btn bg-white/[0.04] ring-1 ring-inset hover:-translate-y-px"
-        :class="copied
-          ? 'text-emerald-300 ring-emerald-400/50'
-          : 'text-zinc-200 ring-white/10 hover:ring-yellow/60 hover:text-white'"
-        :title="email"
-        @click="copyEmail"
-      >
-        <Transition name="swap" mode="out-in">
-          <span v-if="copied" key="copied" class="flex items-center gap-1.5">
-            <FontAwesomeIcon :icon="faCheck" />
-            <span class="english">{{ $t('sidebar.copied') }}</span>
-          </span>
-          <span v-else key="copy" class="flex items-center gap-1.5">
-            <FontAwesomeIcon :icon="faEnvelope" />
-            <span class="english">{{ $t('sidebar.copy-email') }}</span>
-          </span>
-        </Transition>
-        <!-- Announce the change to screen readers -->
-        <span class="sr-only" aria-live="polite">{{ copied ? $t('sidebar.copied') : '' }}</span>
-      </button>
+      <SimpleTooltip :content="email">
+        <button
+          type="button"
+          class="sidebar-btn bg-white/[0.04] ring-1 ring-inset hover:-translate-y-px"
+          :class="copied
+            ? 'text-emerald-300 ring-emerald-400/50'
+            : 'text-zinc-200 ring-white/10 hover:ring-yellow/60 hover:text-white'"
+          @click="copyEmail"
+        >
+          <Transition name="swap" mode="out-in">
+            <span v-if="copied" key="copied" class="flex items-center gap-1.5">
+              <FontAwesomeIcon :icon="faCheck" />
+              <span class="english">{{ $t('sidebar.copied') }}</span>
+            </span>
+            <span v-else key="copy" class="flex items-center gap-1.5">
+              <FontAwesomeIcon :icon="faEnvelope" />
+              <span class="english">{{ $t('sidebar.copy-email') }}</span>
+            </span>
+          </Transition>
+          <!-- Announce the change to screen readers -->
+          <span class="sr-only" aria-live="polite">{{ copied ? $t('sidebar.copied') : '' }}</span>
+        </button>
+      </SimpleTooltip>
     </div>
   </div>
 </template>

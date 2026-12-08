@@ -20,5 +20,7 @@ export interface HistoryItem {
   related?: string,
   /** Shown as a small marker on the timeline instead of a card */
   milestone?: boolean,
+  /** Education only: a degree or diploma, not a short course. The newest is shown in the sidebar */
+  degree?: boolean,
   showAsLatest?: boolean,
 }

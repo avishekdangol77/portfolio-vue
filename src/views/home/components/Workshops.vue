@@ -9,6 +9,7 @@ import { Card } from '@/components/ui/card'
 import FileViewer from '@/components/common/FileViewer.vue'
 import WORKSHOPS from '@/constants/home/workshops'
 import useLayoutStore from '@/stores/layout'
+import { SimpleTooltip } from '@/components/ui/tooltip'
 
 const layout = useLayoutStore()
 
@@ -95,17 +96,18 @@ onMounted(() => {
             :title="$t(`home.workshops.${workshop.key}.title`)"
           >
             <template #trigger="{ attrs }">
-              <button
-                type="button"
-                v-bind="attrs"
-                class="shrink-0 h-8 px-2.5 flex items-center gap-1.5 rounded-md text-[11.5px] font-semibold text-zinc-400 ring-1 ring-inset ring-white/10 hover:text-yellow hover:ring-yellow/40 hover:bg-yellow/[0.06] focus-visible:outline-none focus-visible:ring-yellow/60 transition-colors duration-300"
-                :title="$t('actions.view-certificate')"
-                :aria-label="`${$t('actions.view-certificate')}: ${$t(`home.workshops.${workshop.key}.title`)}`"
-              >
-                <FontAwesomeIcon :icon="faAward" class="text-[12px]" />
-                <!-- Icon only on phones, where the row is tight -->
-                <span class="hidden sm:inline">{{ $t('actions.certificate') }}</span>
-              </button>
+              <SimpleTooltip :content="$t('actions.view-certificate')">
+                <button
+                  type="button"
+                  v-bind="attrs"
+                  class="shrink-0 h-8 px-2.5 flex items-center gap-1.5 rounded-md text-[11.5px] font-semibold text-zinc-400 ring-1 ring-inset ring-white/10 hover:text-yellow hover:ring-yellow/40 hover:bg-yellow/[0.06] focus-visible:outline-none focus-visible:ring-yellow/60 transition-colors duration-300"
+                  :aria-label="`${$t('actions.view-certificate')}: ${$t(`home.workshops.${workshop.key}.title`)}`"
+                >
+                  <FontAwesomeIcon :icon="faAward" class="text-[12px]" />
+                  <!-- Icon only on phones, where the row is tight -->
+                  <span class="hidden sm:inline">{{ $t('actions.certificate') }}</span>
+                </button>
+              </SimpleTooltip>
             </template>
           </FileViewer>
         </div>

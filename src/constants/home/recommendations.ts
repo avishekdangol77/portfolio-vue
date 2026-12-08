@@ -2,9 +2,27 @@ import { t } from '@/i18n'
 import jeff from '@/assets/images/testimonials/jeff.png'
 import izzy from '@/assets/images/testimonials/izzy.png'
 import tu from '@/assets/images/testimonials/tu.png'
+import jacob from '@/assets/images/testimonials/jacob.jpeg'
 import type { Recommendation } from './types'
 
 const recommendations: Array<Recommendation> = [
+  {
+    id: 4,
+    key: 'jacob',
+    description: [
+      t('home.recommendations.jacob.description.0'),
+      t('home.recommendations.jacob.description.1'),
+      t('home.recommendations.jacob.description.2'),
+      t('home.recommendations.jacob.description.3'),
+      t('home.recommendations.jacob.description.4'),
+      t('home.recommendations.jacob.description.5'),
+      t('home.recommendations.jacob.description.6'),
+      t('home.recommendations.jacob.description.7'),
+    ],
+    photo: jacob,
+    isCompany: true,
+    hasPosition: true,
+  },
   {
     id: 1,
     key: 'jeff',

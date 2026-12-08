@@ -4,6 +4,7 @@ import { faArrowRight, faClock } from '@fortawesome/free-solid-svg-icons'
 
 import profile from '@/constants/profile/profile'
 import useCopyEmail from '@/composables/useCopyEmail'
+import { SimpleTooltip } from '@/components/ui/tooltip'
 
 // Location, local time and "Copy email" already live in the sidebar, so this panel only pitches and links out
 const { email } = useCopyEmail()
@@ -65,16 +66,17 @@ const { email } = useCopyEmail()
         </p>
         <ul class="flex flex-wrap gap-2.5">
           <li v-for="social of profile.SOCIALS" :key="social.name">
-            <a
-              :href="social.url"
-              target="_blank"
-              rel="noopener noreferrer"
-              :title="social.name"
-              :aria-label="social.name"
-              class="w-10 h-10 grid place-items-center rounded-full bg-white/[0.06] ring-1 ring-inset ring-white/10 text-zinc-200 hover:bg-yellow hover:text-[#191923] hover:ring-yellow transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow"
-            >
-              <FontAwesomeIcon :icon="social.icon" class="text-[14px]" />
-            </a>
+            <SimpleTooltip :content="social.name">
+              <a
+                :href="social.url"
+                target="_blank"
+                rel="noopener noreferrer"
+                :aria-label="social.name"
+                class="w-10 h-10 grid place-items-center rounded-full bg-white/[0.06] ring-1 ring-inset ring-white/10 text-zinc-200 hover:bg-yellow hover:text-[#191923] hover:ring-yellow transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow"
+              >
+                <FontAwesomeIcon :icon="social.icon" class="text-[14px]" />
+              </a>
+            </SimpleTooltip>
           </li>
         </ul>
       </div>

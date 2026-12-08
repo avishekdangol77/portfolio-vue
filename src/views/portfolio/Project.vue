@@ -13,6 +13,7 @@ import Breadcrumb from '@/components/common/Breadcrumb.vue'
 import useLayout from '@/stores/layout'
 import useCopyEmail from '@/composables/useCopyEmail'
 import projects from '@/constants/portfolio/projects'
+import { SimpleTooltip } from '@/components/ui/tooltip'
 import type { Project } from '@/constants/portfolio/types'
 import ProjectGallery from './components/ProjectGallery.vue'
 import ProjectContent from './components/ProjectContent.vue'
@@ -134,34 +135,36 @@ watchEffect(() => {
           {{ currentProject.isClient ? $t('portfolio.project-page.client') : $t('portfolio.project-page.organisation') }}
         </dt>
         <dd class="fact-value">
-          <component
-            :is="currentProject.clientUrl ? 'a' : 'span'"
-            :href="currentProject.clientUrl"
-            :target="currentProject.clientUrl ? '_blank' : undefined"
-            :rel="currentProject.clientUrl ? 'noopener' : undefined"
-            :title="$t(`portfolio.projects.${currentProject.key}.client`)"
-            :class="{ 'fact-link': currentProject.clientUrl }"
-          >
-            {{ currentProject.clientAbbr
-              ? $t(`portfolio.projects.${currentProject.key}.client-abbr`)
-              : $t(`portfolio.projects.${currentProject.key}.client`) }}
-          </component>
+          <SimpleTooltip :content="$t(`portfolio.projects.${currentProject.key}.client`)">
+            <component
+              :is="currentProject.clientUrl ? 'a' : 'span'"
+              :href="currentProject.clientUrl"
+              :target="currentProject.clientUrl ? '_blank' : undefined"
+              :rel="currentProject.clientUrl ? 'noopener' : undefined"
+              :class="{ 'fact-link': currentProject.clientUrl }"
+            >
+              {{ currentProject.clientAbbr
+                ? $t(`portfolio.projects.${currentProject.key}.client-abbr`)
+                : $t(`portfolio.projects.${currentProject.key}.client`) }}
+            </component>
+          </SimpleTooltip>
         </dd>
       </div>
 
       <div class="min-w-0">
         <dt class="fact-label">{{ $t('portfolio.project-page.location') }}</dt>
         <dd class="fact-value">
-          <component
-            :is="currentProject.googleMapUrl ? 'a' : 'span'"
-            :href="currentProject.googleMapUrl"
-            :target="currentProject.googleMapUrl ? '_blank' : undefined"
-            :rel="currentProject.googleMapUrl ? 'noopener' : undefined"
-            :title="currentProject.googleMapUrl ? $t('actions.view-on-google-map') : undefined"
-            :class="{ 'fact-link': currentProject.googleMapUrl }"
-          >
-            {{ $t(`portfolio.projects.${currentProject.key}.location`) }}
-          </component>
+          <SimpleTooltip :content="currentProject.googleMapUrl ? $t('actions.view-on-google-map') : undefined">
+            <component
+              :is="currentProject.googleMapUrl ? 'a' : 'span'"
+              :href="currentProject.googleMapUrl"
+              :target="currentProject.googleMapUrl ? '_blank' : undefined"
+              :rel="currentProject.googleMapUrl ? 'noopener' : undefined"
+              :class="{ 'fact-link': currentProject.googleMapUrl }"
+            >
+              {{ $t(`portfolio.projects.${currentProject.key}.location`) }}
+            </component>
+          </SimpleTooltip>
         </dd>
       </div>
 
@@ -235,16 +238,17 @@ watchEffect(() => {
               <FontAwesomeIcon :icon="faEnvelope" class="text-[12px]" />
               {{ $t('portfolio.project-page.email-me') }}
             </a>
-            <button
-              type="button"
-              class="inline-flex items-center gap-2 h-10 px-4 rounded-md text-[12.5px] font-semibold ring-1 ring-inset transition duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow"
-              :class="copied ? 'text-emerald-300 ring-emerald-400/40' : 'text-zinc-200 ring-white/15 hover:ring-white/40 hover:bg-white/[0.04]'"
-              :title="email"
-              @click="copyEmail"
-            >
-              <FontAwesomeIcon :icon="copied ? faCheck : faCopy" class="text-[12px]" />
-              {{ copied ? $t('sidebar.copied') : $t('sidebar.copy-email') }}
-            </button>
+            <SimpleTooltip :content="email">
+              <button
+                type="button"
+                class="inline-flex items-center gap-2 h-10 px-4 rounded-md text-[12.5px] font-semibold ring-1 ring-inset transition duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow"
+                :class="copied ? 'text-emerald-300 ring-emerald-400/40' : 'text-zinc-200 ring-white/15 hover:ring-white/40 hover:bg-white/[0.04]'"
+                @click="copyEmail"
+              >
+                <FontAwesomeIcon :icon="copied ? faCheck : faCopy" class="text-[12px]" />
+                {{ copied ? $t('sidebar.copied') : $t('sidebar.copy-email') }}
+              </button>
+            </SimpleTooltip>
             <span class="sr-only" aria-live="polite">{{ copied ? $t('sidebar.copied') : '' }}</span>
           </div>
         </div>

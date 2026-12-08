@@ -4,6 +4,7 @@ import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
 import { faArrowRight, faGlobe } from '@fortawesome/free-solid-svg-icons'
 import { faGithub } from '@fortawesome/free-brands-svg-icons'
 import { Card } from '@/components/ui/card'
+import { SimpleTooltip } from '@/components/ui/tooltip'
 import type { Project } from '@/constants/portfolio/types'
 
 const props = withDefaults(defineProps<{
@@ -89,37 +90,42 @@ const hiddenSkillCount = computed(() => props.project.skills.length - shownSkill
         </p>
 
         <div class="mt-auto pt-5 flex items-center justify-between gap-4" :class="{ 'md:mt-8 md:pt-0': featured }">
-          <p class="min-w-0 truncate text-[11px] text-zinc-500" :title="project.skills.join(', ')">
-            <template v-for="(skill, index) of shownSkills" :key="skill">
-              <span v-if="index" class="mx-1.5 text-zinc-700">/</span>{{ skill }}
-            </template>
-            <span v-if="hiddenSkillCount > 0" class="ml-2 text-zinc-600">+{{ hiddenSkillCount }}</span>
+          <p class="min-w-0 flex items-baseline text-[11px] text-zinc-500">
+            <span class="min-w-0 truncate">
+              <template v-for="(skill, index) of shownSkills" :key="skill">
+                <span v-if="index" class="mx-1.5 text-zinc-700">/</span>{{ skill }}
+              </template>
+            </span>
+            <!-- Kept out of the truncated part, and lifted above the stretched card link so hovering it shows every skill -->
+            <SimpleTooltip v-if="hiddenSkillCount > 0" :content="project.skills.join(', ')">
+              <span class="shrink-0 relative z-10 ml-2 text-zinc-600 hover:text-zinc-300 cursor-default transition-colors duration-300">+{{ hiddenSkillCount }}</span>
+            </SimpleTooltip>
           </p>
 
           <div class="shrink-0 flex items-center gap-1.5">
             <!-- Sit above the stretched card link, so these open the live site / repo instead -->
-            <a
-              v-if="project.url"
-              :href="project.url"
-              target="_blank"
-              rel="noopener noreferrer"
-              :title="$t('portfolio.visit-site')"
-              :aria-label="`${$t('portfolio.visit-site')}: ${$t(`portfolio.projects.${project.key}.title`)}`"
-              class="icon-link"
-            >
-              <FontAwesomeIcon :icon="faGlobe" class="text-[11px]" />
-            </a>
-            <a
-              v-if="project.githubRepo"
-              :href="project.githubRepo"
-              target="_blank"
-              rel="noopener noreferrer"
-              :title="$t('portfolio.view-code')"
-              :aria-label="`${$t('portfolio.view-code')}: ${$t(`portfolio.projects.${project.key}.title`)}`"
-              class="icon-link"
-            >
-              <FontAwesomeIcon :icon="faGithub" class="text-[12px]" />
-            </a>
+            <SimpleTooltip v-if="project.url" :content="$t('portfolio.visit-site')">
+              <a
+                :href="project.url"
+                target="_blank"
+                rel="noopener noreferrer"
+                :aria-label="`${$t('portfolio.visit-site')}: ${$t(`portfolio.projects.${project.key}.title`)}`"
+                class="icon-link"
+              >
+                <FontAwesomeIcon :icon="faGlobe" class="text-[11px]" />
+              </a>
+            </SimpleTooltip>
+            <SimpleTooltip v-if="project.githubRepo" :content="$t('portfolio.view-code')">
+              <a
+                :href="project.githubRepo"
+                target="_blank"
+                rel="noopener noreferrer"
+                :aria-label="`${$t('portfolio.view-code')}: ${$t(`portfolio.projects.${project.key}.title`)}`"
+                class="icon-link"
+              >
+                <FontAwesomeIcon :icon="faGithub" class="text-[12px]" />
+              </a>
+            </SimpleTooltip>
 
             <span
               class="shrink-0 w-7 h-7 grid place-items-center rounded-full ring-1 ring-inset ring-white/10 text-zinc-500 group-hover:bg-yellow group-hover:ring-yellow group-hover:text-[#191923] transition-colors duration-300"

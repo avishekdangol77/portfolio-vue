@@ -5,7 +5,8 @@ import covidIcon from '@/assets/icons/lockdown.png'
  * Everything I've done, newest first.
  * Set `showAsLatest: true` on an entry to feature it under "Recent highlights" in the sidebar.
  * Optional: `skills` (shown as tags), `projects` (portfolio project keys, linked from the card),
- * `related` (the id of another card on the History page) and `milestone` (a compact marker, not a card).
+ * `related` (the id of another card on the History page), `recommendation` (a letter's id; its card on the
+ * homepage links back here) and `milestone` (a compact marker, not a card).
  */
 export default [
   {
@@ -32,6 +33,7 @@ export default [
       t('history.work.live.description-2'),
       t('history.work.live.description-3'),
     ],
+    recommendation: 4, // Recommendation id
     skills: ['Python', 'Apache Airflow', 'Google Cloud Platform', 'ETL'],
   },
   {

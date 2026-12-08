@@ -8,11 +8,13 @@ import projects from '@/constants/portfolio/projects'
 import education from '@/constants/history/education'
 import work from '@/constants/history/work'
 import research from '@/constants/history/research'
+import { SimpleTooltip } from '@/components/ui/tooltip'
 import SectionLabel from './SectionLabel.vue'
 
 // Same start year as the "Years Experience" counter on the home page
 const yearsExperience = new Date().getFullYear() - 2020
-const [latestDegree] = education
+// Newest degree, skipping short courses listed above it
+const latestDegree = education.find(item => 'degree' in item && item.degree) ?? education[0]
 const degreeShort = latestDegree.title.split(' ')[0]
 
 /** Entries flagged `showAsLatest` in research.ts, work.ts or education.ts */
@@ -60,10 +62,21 @@ const highlights: Array<Highlight> = [
         <span class="english">{{ $t('sidebar.years') }}</span>
       </div>
 
-      <router-link :to="{ name: 'history', hash: `#education-${latestDegree.id}` }" class="fact" :title="`${latestDegree.title}, ${latestDegree.university}`">
-        <b class="english-font-only">{{ degreeShort }}</b>
-        <span class="english">{{ latestDegree.university }}</span>
-      </router-link>
+      <SimpleTooltip :content="latestDegree.title" side="bottom">
+        <router-link
+          :to="{ name: 'history', hash: `#education-${latestDegree.id}` }"
+          class="fact"
+          :aria-label="`${latestDegree.title}, ${latestDegree.university}`"
+        >
+          <b class="english-font-only">{{ degreeShort }}</b>
+          <span class="english">{{ latestDegree.university }}</span>
+        </router-link>
+
+        <template #content>
+          <span class="block text-center font-medium text-white">{{ latestDegree.title }}</span>
+          <span class="block text-center text-[10.5px] text-zinc-400 mt-0.5">{{ latestDegree.university }}, {{ latestDegree.duration }}</span>
+        </template>
+      </SimpleTooltip>
 
       <router-link :to="{ name: 'portfolio' }" class="fact">
         <b class="english-font-only">{{ projects.length }}</b>
@@ -89,12 +102,11 @@ const highlights: Array<Highlight> = [
           <span class="english block text-[12.5px] leading-snug text-white group-hover:text-yellow transition-colors duration-300">
             {{ highlight.headline }}
           </span>
-          <span
-            class="english text-[11px] leading-snug text-zinc-400 mt-1 line-clamp-2"
-            :title="highlight.detail"
-          >
-            {{ highlight.detail }}
-          </span>
+          <SimpleTooltip :content="highlight.detail" side="right">
+            <span class="english text-[11px] leading-snug text-zinc-400 mt-1 line-clamp-2">
+              {{ highlight.detail }}
+            </span>
+          </SimpleTooltip>
           <span class="english block text-[10.5px] leading-snug text-zinc-500 mt-0.5">{{ highlight.date }}</span>
         </span>
 

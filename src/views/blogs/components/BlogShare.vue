@@ -3,6 +3,7 @@ import { onBeforeUnmount, ref } from 'vue'
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
 import { faCheck, faLink, faShareNodes } from '@fortawesome/free-solid-svg-icons'
 import { faLinkedinIn, faXTwitter } from '@fortawesome/free-brands-svg-icons'
+import { SimpleTooltip } from '@/components/ui/tooltip'
 
 const props = defineProps<{ title: string }>()
 
@@ -52,38 +53,40 @@ onBeforeUnmount(() => clearTimeout(copiedTimer))
         <span aria-live="polite">{{ copied ? $t('blogs.link-copied') : $t('blogs.copy-link') }}</span>
       </button>
 
-      <a
-        :href="linkedInUrl()"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="share-btn w-9"
-        :title="$t('blogs.share-linkedin')"
-        :aria-label="$t('blogs.share-linkedin')"
-      >
-        <FontAwesomeIcon :icon="faLinkedinIn" class="text-[13px]" />
-      </a>
+      <SimpleTooltip :content="$t('blogs.share-linkedin')">
+        <a
+          :href="linkedInUrl()"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="share-btn w-9"
+          :aria-label="$t('blogs.share-linkedin')"
+        >
+          <FontAwesomeIcon :icon="faLinkedinIn" class="text-[13px]" />
+        </a>
+      </SimpleTooltip>
 
-      <a
-        :href="xUrl()"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="share-btn w-9"
-        :title="$t('blogs.share-x')"
-        :aria-label="$t('blogs.share-x')"
-      >
-        <FontAwesomeIcon :icon="faXTwitter" class="text-[13px]" />
-      </a>
+      <SimpleTooltip :content="$t('blogs.share-x')">
+        <a
+          :href="xUrl()"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="share-btn w-9"
+          :aria-label="$t('blogs.share-x')"
+        >
+          <FontAwesomeIcon :icon="faXTwitter" class="text-[13px]" />
+        </a>
+      </SimpleTooltip>
 
-      <button
-        v-if="canShareNatively"
-        type="button"
-        class="share-btn w-9"
-        :title="$t('blogs.share-more')"
-        :aria-label="$t('blogs.share-more')"
-        @click="shareNatively"
-      >
-        <FontAwesomeIcon :icon="faShareNodes" class="text-[13px]" />
-      </button>
+      <SimpleTooltip v-if="canShareNatively" :content="$t('blogs.share-more')">
+        <button
+          type="button"
+          class="share-btn w-9"
+          :aria-label="$t('blogs.share-more')"
+          @click="shareNatively"
+        >
+          <FontAwesomeIcon :icon="faShareNodes" class="text-[13px]" />
+        </button>
+      </SimpleTooltip>
     </div>
   </div>
 </template>

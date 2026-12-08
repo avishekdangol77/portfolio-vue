@@ -114,10 +114,28 @@
     },
     "recommendations": {
       "title": "Recommendations",
+      "jacob": {
+        "name": "Jacob Wickett",
+        "position": "Founder",
+        "company": "Live Digital",
+        "address": "London, UK",
+        "description": {
+          "0": "As a recruitment business, our data on candidates, clients and placements comes from several systems, including our CRM, job boards and spreadsheets. Bringing it together was a manual job, and the results were often inconsistent. Avishek's task was to build a pipeline that collects this data automatically, cleans it into one consistent structure, and loads it somewhere we can report on and build on.",
+          "1": "Within the four weeks, Avishek designed and deployed a modular ETL pipeline:",
+          "2": "• Ingestion: built separate connectors for each source, so we can add a new source without rewriting the rest of the pipeline.",
+          "3": "• Transformation: wrote the cleaning and standardisation logic in Python, so records from different systems end up in the same format.",
+          "4": "• Orchestration: scheduled and coordinated the workflows in Apache Airflow, with clear dependencies between tasks. When a step fails, we can see which one and rerun just that step rather than the whole process.",
+          "5": "• Deployment: deployed the pipeline on Google Cloud Platform. It runs automatically and has room to grow as our data grows.",
+          "6": "The pipeline was working in production by the end of the contract, not left as a prototype. That is unusual for a one-month engagement.",
+          "7": "Avishek took over an existing project, quickly developed a clear understanding of what had already been done and what remained, and turned a loosely defined business problem into a technical design, which he reviewed with us before moving into implementation. Avishek also asked the right questions about our data early on, so we avoided rework later in the month."
+        },
+        "quote": "The pipeline was working in production by the end of the contract, not left as a prototype."
+      },
       "jeff": {
         "name": "Jeff Rogers",
-        "position": "CEO / CTO",
+        "position": "CEO/CTO",
         "company": "Global English Campus",
+        "company-short": "GEC",
         "address": "South Korea",
         "description": {
           "0": "I am very pleased to speak positively about the experience we have had with Avishek during the entire tenure of his time with us.",
@@ -130,6 +148,7 @@
       "tu": {
         "name": "Tribhuvan University",
         "company": "Central Department of Population Studies",
+        "company-short": "Dept. of Population Studies",
         "address": "Kirtipur, Kathmandu, Nepal",
         "description": {
           "0": "Avishek and the team developed a comprehensive website for 6th Asian Population Conference. The project was executed with exceptional skill, professionalism, and attention to detail, and we are confident in recommending their services for any future web development projects.",
@@ -145,13 +164,19 @@
       "izzy": {
         "name": "Izzy Turner",
         "address": "Devon, UK",
+        "context-label": "Side project",
+        "context": "Helped her with her art website",
         "description": {
           "0": "Avishek has created a clear, dynamic and stylish website that showcases my portfolio of artwork. The colour scheme, font and layout is in-keeping with my art and consistent throughout the website.",
           "1": "Navigation around the site is clear and easy for users. It displays and functions well on both phone and computer.",
           "2": "Avishek's communication throughout the commission was excellent and he met the deadline I set."
         },
         "quote": "Avishek has created a clear, dynamic and stylish website that showcases my portfolio of artwork."
-      }
+      },
+      "previous": "Previous recommendation",
+      "next": "Next recommendation",
+      "go-to": "Go to slide {n}",
+      "view-role": "See this role in my work history"
     },
     "workshops": {
       "datacamp-ai-developer": {
@@ -336,6 +361,15 @@
     "see-also": "See also",
     "education": {
       "title": "Education",
+      "ccai": {
+        "title": "Climate Change AI Virtual Summer School 2026",
+        "institution": "Climate Change AI",
+        "university": "Online",
+        "duration": "Jul – Aug 2026",
+        "description-1": "Completed 8 foundation modules, covering machine learning for climate, AI and climate policy, responsible and ethical AI, and the sustainability impacts of AI",
+        "description-2": "Completed 17 sectoral modules applying AI to areas such as climate science, energy systems, agriculture, weather, biodiversity, disaster management and carbon accounting",
+        "description-3": "Worked through lectures, hands-on coding tutorials and quizzes in each module"
+      },
       "msc-ai": {
         "title": "MSc Artificial Intelligence",
         "university": "UWE Bristol",
